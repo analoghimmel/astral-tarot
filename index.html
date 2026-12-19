@@ -441,6 +441,64 @@
       border-radius: 5px;
     }
 
+    /* Real Rider-Waite-Smith Card Artwork Wrapper */
+    .card-img-wrap {
+      width: 100%;
+      height: 100%;
+      border-radius: 10px;
+      border: 1px solid rgba(212, 175, 55, 0.58);
+      background: #101326;
+      box-shadow: 0 0 18px rgba(212, 175, 55, 0.16);
+      overflow: hidden;
+      position: relative;
+      display: block;
+    }
+
+    .card-img-wrap.compact {
+      border-radius: 7px;
+      border-width: 1px;
+    }
+
+    .card-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.25s ease;
+    }
+
+    .card-img.is-reversed {
+      transform: rotate(180deg);
+    }
+
+    .card-fallback {
+      width: 100%;
+      height: 100%;
+      display: none;
+    }
+
+    .lib-thumb-wrap {
+      width: 38px;
+      height: 58px;
+      border-radius: 6px;
+      border: 1px solid rgba(212, 175, 55, 0.4);
+      background: #13162b;
+      overflow: hidden;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .lib-thumb-fallback {
+      width: 100%;
+      height: 100%;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
     .card-top-meta {
       width: 100%;
       display: flex;
@@ -1279,7 +1337,24 @@
         return '<svg class="suit-major" width="' + s + '" height="' + s + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="8" stroke-opacity="0.5"/><path d="M12 2l2.2 7.2L21 12l-6.8 2.8L12 22l-2.2-7.2L3 12l6.8-2.8L12 2z"/></svg>';
       }
 
-      function renderCardFaceHTML(card, reversed, compact) {
+      /* Map card ID (0-77) to local GitHub Pages Cards/ folder (capital C) */
+      function getCardImagePath(card) {
+        if (card.id >= 0 && card.id <= 21) {
+          return "Cards/m" + String(card.id).padStart(2, "0") + ".jpg";
+        }
+        if (card.id >= 22 && card.id <= 35) {
+          return "Cards/w" + String(card.id - 21).padStart(2, "0") + ".jpg";
+        }
+        if (card.id >= 36 && card.id <= 49) {
+          return "Cards/c" + String(card.id - 35).padStart(2, "0") + ".jpg";
+        }
+        if (card.id >= 50 && card.id <= 63) {
+          return "Cards/s" + String(card.id - 49).padStart(2, "0") + ".jpg";
+        }
+        return "Cards/p" + String(card.id - 63).padStart(2, "0") + ".jpg";
+      }
+
+      function renderCardFaceFallbackHTML(card, reversed, compact) {
         var emblemSize = compact ? 16 : 32;
         var label = card.arcana === "Major" ? "ARCANA" : card.suit.slice(0, 1).toUpperCase();
         var orientHtml = compact
@@ -1293,6 +1368,16 @@
               '<div class="card-name">' + escapeHtml(card.name) + '</div>' +
               orientHtml +
             '</div>' +
+          '</div>'
+        );
+      }
+
+      function renderCardFaceHTML(card, reversed, compact) {
+        var imgSrc = getCardImagePath(card);
+        return (
+          '<div class="card-img-wrap ' + (compact ? "compact" : "") + '">' +
+            '<img src="' + imgSrc + '" alt="' + escapeHtml(card.name) + '" loading="lazy" decoding="async" class="card-img ' + (reversed ? "is-reversed" : "") + '" onerror="this.style.display=\'none\';if(this.nextElementSibling){this.nextElementSibling.style.display=\'block\';}" />' +
+            '<div class="card-fallback">' + renderCardFaceFallbackHTML(card, reversed, compact) + '</div>' +
           '</div>'
         );
       }
@@ -1553,11 +1638,15 @@
         }).join("");
 
         var listHtml = filtered.map(function (card) {
+          var imgSrc = getCardImagePath(card);
           return (
             '<button type="button" class="glass-silver" style="width:100%;text-align:left;padding:10px 12px;display:flex;align-items:center;gap:12px;" data-action="open-card" data-card-id="' + card.id + '" data-reversed="0">' +
-              '<div style="width:36px;height:54px;border-radius:6px;background:#13162b;border:1px solid rgba(212,175,55,0.38);display:flex;flex-direction:column;align-items:center;justify-content:center;flex-shrink:0;">' +
-                getSuitSVG(card.suit, 18) +
-                '<span style="font-size:7px;font-family:var(--font-serif);color:var(--gold-300);margin-top:2px;">' + escapeHtml(card.numeral) + '</span>' +
+              '<div class="lib-thumb-wrap">' +
+                '<img src="' + imgSrc + '" alt="' + escapeHtml(card.name) + '" loading="lazy" decoding="async" class="card-img" onerror="this.style.display=\'none\';if(this.nextElementSibling){this.nextElementSibling.style.display=\'flex\';}" />' +
+                '<div class="lib-thumb-fallback">' +
+                  getSuitSVG(card.suit, 18) +
+                  '<span style="font-size:7px;font-family:var(--font-serif);color:var(--gold-300);margin-top:2px;">' + escapeHtml(card.numeral) + '</span>' +
+                '</div>' +
               '</div>' +
               '<div style="flex:1;min-width:0;">' +
                 '<div class="row-between">' +
