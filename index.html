@@ -11,7 +11,7 @@
 
   <style>
     /* ============================================================
-       RESET & COSMIC DESIGN TOKENS (100% SELF-CONTAINED, NO CDN)
+       RESET & COSMIC DESIGN TOKENS (100% SELF-CONTAINED)
        ============================================================ */
     *, *::before, *::after {
       box-sizing: border-box;
@@ -30,14 +30,17 @@
       --gold-400: #e2c25f;
       --gold-500: #d4af37;
       --gold-600: #aa8926;
-      --rose-300: #fda4af;
-      --rose-bg: rgba(244, 63, 94, 0.16);
-      --rose-border: rgba(244, 63, 94, 0.35);
       --text-main: #e8e9f3;
       --text-muted: #94a3b8;
       --text-dim: #64748b;
+      --rev-bg: rgba(244, 63, 94, 0.16);
+      --rev-border: rgba(244, 63, 94, 0.42);
+      --rev-text: #fda4af;
+      --up-bg: rgba(16, 185, 129, 0.14);
+      --up-border: rgba(16, 185, 129, 0.36);
+      --up-text: #6ee7b7;
       --font-serif: "Cinzel", Georgia, "Times New Roman", serif;
-      --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       --safe-top: env(safe-area-inset-top, 0px);
       --safe-bottom: env(safe-area-inset-bottom, 0px);
     }
@@ -62,11 +65,9 @@
       outline: none;
     }
 
-    button {
-      cursor: pointer;
-    }
+    button { cursor: pointer; }
 
-    /* Subtle Starfield Canvas */
+    /* Twinkling Starfield Canvas */
     #starfield {
       position: fixed;
       inset: 0;
@@ -89,7 +90,7 @@
 
     /* Glass Panels */
     .glass {
-      background: rgba(19, 22, 43, 0.78);
+      background: rgba(19, 22, 43, 0.82);
       backdrop-filter: blur(14px);
       -webkit-backdrop-filter: blur(14px);
       border: 1px solid rgba(212, 175, 55, 0.28);
@@ -98,7 +99,7 @@
     }
 
     .glass-silver {
-      background: rgba(19, 22, 43, 0.62);
+      background: rgba(19, 22, 43, 0.64);
       backdrop-filter: blur(10px);
       -webkit-backdrop-filter: blur(10px);
       border: 1px solid rgba(203, 213, 225, 0.16);
@@ -111,7 +112,7 @@
       top: 0;
       z-index: 30;
       padding: calc(12px + var(--safe-top)) 16px 12px;
-      background: rgba(11, 13, 23, 0.86);
+      background: rgba(11, 13, 23, 0.9);
       backdrop-filter: blur(14px);
       -webkit-backdrop-filter: blur(14px);
       border-bottom: 1px solid rgba(212, 175, 55, 0.18);
@@ -142,7 +143,7 @@
 
     .brand-title {
       font-family: var(--font-serif);
-      font-size: 18px;
+      font-size: 16px;
       letter-spacing: 0.08em;
       color: var(--gold-300);
       line-height: 1.1;
@@ -156,48 +157,32 @@
       letter-spacing: 0.03em;
     }
 
-    .reversal-btn {
+    .rev-toggle {
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      padding: 6px 12px;
+      padding: 6px 11px;
       border-radius: 999px;
       font-size: 11px;
       font-weight: 500;
-      border: 1px solid rgba(212, 175, 55, 0.45);
-      background: rgba(212, 175, 55, 0.12);
-      color: var(--gold-300);
-      transition: transform 0.15s ease, opacity 0.15s ease;
+      border: 1px solid rgba(148, 163, 184, 0.28);
+      background: var(--bg-800);
+      color: var(--text-muted);
+      transition: all 0.2s ease;
       flex-shrink: 0;
     }
 
-    .reversal-btn.off {
-      border-color: rgba(148, 163, 184, 0.3);
-      background: rgba(19, 22, 43, 0.7);
-      color: var(--text-muted);
-    }
-
-    .reversal-btn:active {
-      transform: scale(0.95);
-    }
-
-    .reversal-dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 999px;
-      background: var(--gold-400);
-      box-shadow: 0 0 6px var(--gold-500);
-    }
-
-    .reversal-btn.off .reversal-dot {
-      background: #64748b;
-      box-shadow: none;
+    .rev-toggle.on {
+      border-color: rgba(212, 175, 55, 0.55);
+      background: rgba(212, 175, 55, 0.14);
+      color: var(--gold-300);
     }
 
     /* Main Content */
     .app-main {
       flex: 1;
-      padding: 16px 16px calc(86px + var(--safe-bottom));
+      padding: 16px 16px calc(88px + var(--safe-bottom));
+      width: 100%;
     }
 
     /* Bottom Navigation */
@@ -208,7 +193,7 @@
       right: 0;
       z-index: 40;
       padding-bottom: var(--safe-bottom);
-      background: rgba(7, 9, 16, 0.94);
+      background: rgba(7, 9, 16, 0.95);
       backdrop-filter: blur(18px);
       -webkit-backdrop-filter: blur(18px);
       border-top: 1px solid rgba(212, 175, 55, 0.22);
@@ -235,33 +220,26 @@
       transition: color 0.2s ease;
     }
 
-    .nav-btn.active {
-      color: var(--gold-400);
-    }
+    .nav-btn.active { color: var(--gold-400); }
+    .nav-btn svg { width: 21px; height: 21px; }
 
-    .nav-btn svg {
-      width: 21px;
-      height: 21px;
-    }
-
-    /* Typography & Helpers */
+    /* Typography & Layout Helpers */
     .font-serif { font-family: var(--font-serif); }
     .text-gold { color: var(--gold-300); }
-    .text-gold-400 { color: var(--gold-400); }
     .text-muted { color: var(--text-muted); }
     .text-center { text-align: center; }
 
     .eyebrow {
       font-size: 10px;
       text-transform: uppercase;
-      letter-spacing: 0.2em;
+      letter-spacing: 0.16em;
       color: var(--gold-400);
       font-weight: 600;
     }
 
     .heading-xl {
       font-family: var(--font-serif);
-      font-size: 23px;
+      font-size: 21px;
       color: #fff;
       font-weight: 600;
       margin-top: 4px;
@@ -276,7 +254,7 @@
 
     .heading-md {
       font-family: var(--font-serif);
-      font-size: 15px;
+      font-size: 14px;
       color: #fff;
       font-weight: 600;
     }
@@ -306,7 +284,7 @@
       align-items: center;
       justify-content: center;
       gap: 6px;
-      padding: 12px 22px;
+      padding: 12px 20px;
       border-radius: 999px;
       background: linear-gradient(135deg, var(--gold-600), var(--gold-500));
       color: var(--bg-950);
@@ -314,12 +292,10 @@
       font-size: 13px;
       letter-spacing: 0.03em;
       box-shadow: 0 6px 20px rgba(212, 175, 55, 0.25);
-      transition: transform 0.15s ease, filter 0.15s ease;
+      transition: transform 0.15s ease;
     }
 
-    .btn-gold:active {
-      transform: scale(0.96);
-    }
+    .btn-gold:active { transform: scale(0.96); }
 
     .btn-outline {
       display: inline-flex;
@@ -333,12 +309,10 @@
       color: var(--gold-300);
       font-size: 12px;
       font-weight: 500;
-      transition: transform 0.15s ease, background 0.15s ease;
+      transition: transform 0.15s ease;
     }
 
-    .btn-outline:active {
-      transform: scale(0.97);
-    }
+    .btn-outline:active { transform: scale(0.97); }
 
     .btn-ghost {
       display: inline-flex;
@@ -356,27 +330,34 @@
       border-radius: 999px;
     }
 
+    /* Badges & Chips */
     .badge {
       display: inline-block;
       padding: 2px 9px;
       border-radius: 999px;
       font-size: 10px;
       font-weight: 500;
-      border: 1px solid rgba(212, 175, 55, 0.3);
+      border: 1px solid rgba(212, 175, 55, 0.32);
       background: rgba(212, 175, 55, 0.1);
       color: var(--gold-300);
       white-space: nowrap;
     }
 
+    .badge.upright {
+      border-color: var(--up-border);
+      background: var(--up-bg);
+      color: var(--up-text);
+    }
+
     .badge.reversed {
-      border-color: var(--rose-border);
-      background: var(--rose-bg);
-      color: var(--rose-300);
+      border-color: var(--rev-border);
+      background: var(--rev-bg);
+      color: var(--rev-text);
     }
 
     .badge.neutral {
-      border-color: rgba(148, 163, 184, 0.28);
-      background: rgba(19, 22, 43, 0.85);
+      border-color: rgba(148, 163, 184, 0.3);
+      background: rgba(148, 163, 184, 0.12);
       color: #cbd5e1;
     }
 
@@ -389,10 +370,11 @@
       color: #cbd5e1;
     }
 
-    /* Card Visuals */
+    /* Card Faces & Images (Local Cards/ Mapping + Cosmic Fallback) */
     .card-aspect {
       aspect-ratio: 2 / 3.35;
       width: 100%;
+      display: block;
     }
 
     .card-back {
@@ -405,200 +387,127 @@
       display: block;
     }
 
-    .card-face {
+    .card-shell {
+      position: relative;
       width: 100%;
       height: 100%;
       border-radius: 10px;
-      border: 1px solid rgba(212, 175, 55, 0.6);
-      background: linear-gradient(160deg, #1b1e3f 0%, #101326 52%, #191330 100%);
-      box-shadow: 0 0 18px rgba(212, 175, 55, 0.16);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: space-between;
-      padding: 12px 10px;
-      position: relative;
       overflow: hidden;
-      user-select: none;
+      border: 1px solid rgba(212, 175, 55, 0.65);
+      background: linear-gradient(160deg, #1c1f42 0%, #101326 52%, #1b1433 100%);
+      box-shadow: 0 0 16px rgba(212, 175, 55, 0.16);
+      transition: transform 0.25s ease;
     }
 
-    .card-face.compact {
-      padding: 6px 5px;
-      border-radius: 8px;
-    }
-
-    .card-face::before {
-      content: "";
-      position: absolute;
-      inset: 4px;
-      border-radius: 7px;
-      border: 1px solid rgba(212, 175, 55, 0.28);
-      pointer-events: none;
-    }
-
-    .card-face.compact::before {
-      inset: 2px;
-      border-radius: 5px;
-    }
-
-    /* Real Rider-Waite-Smith Card Artwork Wrapper */
-    .card-img-wrap {
-      width: 100%;
-      height: 100%;
-      border-radius: 10px;
-      border: 1px solid rgba(212, 175, 55, 0.58);
-      background: #101326;
-      box-shadow: 0 0 18px rgba(212, 175, 55, 0.16);
-      overflow: hidden;
-      position: relative;
-      display: block;
-    }
-
-    .card-img-wrap.compact {
-      border-radius: 7px;
-      border-width: 1px;
-    }
+    .card-shell.compact { border-radius: 8px; }
+    .card-shell.reversed-rot { transform: rotate(180deg); }
 
     .card-img {
+      position: absolute;
+      inset: 0;
       width: 100%;
       height: 100%;
       object-fit: cover;
       display: block;
-      transition: transform 0.25s ease;
-    }
-
-    .card-img.is-reversed {
-      transform: rotate(180deg);
+      z-index: 2;
+      background: #101326;
     }
 
     .card-fallback {
+      position: relative;
       width: 100%;
       height: 100%;
-      display: none;
-    }
-
-    .lib-thumb-wrap {
-      width: 38px;
-      height: 58px;
-      border-radius: 6px;
-      border: 1px solid rgba(212, 175, 55, 0.4);
-      background: #13162b;
-      overflow: hidden;
-      flex-shrink: 0;
       display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .lib-thumb-fallback {
-      width: 100%;
-      height: 100%;
-      display: none;
       flex-direction: column;
       align-items: center;
-      justify-content: center;
-    }
-
-    .card-top-meta {
-      width: 100%;
-      display: flex;
       justify-content: space-between;
-      font-family: var(--font-serif);
-      font-size: 10px;
-      color: rgba(243, 220, 138, 0.9);
-      letter-spacing: 0.08em;
+      padding: 10px 8px;
       z-index: 1;
     }
 
-    .card-face.compact .card-top-meta {
-      font-size: 7px;
+    .card-shell.compact .card-fallback { padding: 5px 4px; }
+
+    .card-fallback::before {
+      content: "";
+      position: absolute;
+      inset: 4px;
+      border-radius: 6px;
+      border: 1px solid rgba(212, 175, 55, 0.25);
+      pointer-events: none;
     }
 
-    .card-emblem-wrap {
-      width: 58px;
-      height: 58px;
+    .card-shell.compact .card-fallback::before { inset: 2px; border-radius: 5px; }
+
+    .card-num-label {
+      font-family: var(--font-serif);
+      font-size: 11px;
+      color: var(--gold-300);
+      letter-spacing: 0.08em;
+    }
+
+    .card-shell.compact .card-num-label { font-size: 8px; }
+
+    .card-center-glyph {
+      width: 44px;
+      height: 44px;
       border-radius: 999px;
-      border: 1px solid rgba(212, 175, 55, 0.35);
+      border: 1px solid rgba(212, 175, 55, 0.36);
       background: rgba(11, 13, 23, 0.72);
       display: flex;
       align-items: center;
       justify-content: center;
-      z-index: 1;
-      transition: transform 0.25s ease;
-    }
-
-    .card-face.compact .card-emblem-wrap {
-      width: 30px;
-      height: 30px;
-    }
-
-    .card-emblem-wrap.is-reversed {
-      transform: rotate(180deg);
-    }
-
-    .card-bottom-meta {
-      text-align: center;
-      width: 100%;
-      z-index: 1;
-    }
-
-    .card-name {
       font-family: var(--font-serif);
-      font-size: 12px;
+      font-size: 16px;
       color: var(--gold-300);
-      font-weight: 600;
-      line-height: 1.2;
     }
 
-    .card-face.compact .card-name {
-      font-size: 8px;
+    .card-shell.compact .card-center-glyph {
+      width: 24px;
+      height: 24px;
+      font-size: 10px;
+    }
+
+    .card-title-label {
+      font-family: var(--font-serif);
+      font-size: 11px;
+      color: var(--gold-300);
+      text-align: center;
+      line-height: 1.15;
+    }
+
+    .card-shell.compact .card-title-label {
+      font-size: 7px;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
+      max-width: 100%;
     }
 
-    .card-orient {
-      font-size: 9px;
-      text-transform: uppercase;
-      letter-spacing: 0.14em;
-      margin-top: 2px;
-      color: var(--text-muted);
-    }
-
-    .card-orient.is-reversed {
-      color: var(--rose-300);
-    }
-
-    /* Interactive Deck Grid */
+    /* Interactive 78-Card Deck Picker Grid */
     .deck-grid {
       display: grid;
       grid-template-columns: repeat(6, 1fr);
-      gap: 7px;
+      gap: 6px;
       padding-bottom: 16px;
     }
 
     @media (min-width: 520px) {
-      .deck-grid {
-        grid-template-columns: repeat(8, 1fr);
-      }
+      .deck-grid { grid-template-columns: repeat(9, 1fr); }
     }
 
     .deck-card-btn {
       width: 100%;
-      aspect-ratio: 2 / 3.35;
-      border-radius: 7px;
+      aspect-ratio: 2 / 3.2;
+      border-radius: 6px;
       overflow: hidden;
       border: 1px solid rgba(212, 175, 55, 0.42);
       box-shadow: 0 3px 10px rgba(0, 0, 0, 0.45);
-      transition: transform 0.18s ease, opacity 0.2s ease, border-color 0.18s ease;
+      transition: transform 0.18s ease, opacity 0.2s ease;
     }
 
-    .deck-card-btn:active {
-      transform: scale(0.92);
-    }
-
+    .deck-card-btn:active { transform: scale(0.92); }
     .deck-card-btn.picked {
-      opacity: 0.16;
+      opacity: 0.15;
       pointer-events: none;
       transform: scale(0.9);
     }
@@ -610,80 +519,76 @@
       75% { transform: translateX(-3px) rotate(-1deg); }
     }
 
-    .deck-grid.shuffling .deck-card-btn {
-      animation: shuffleWiggle 0.4s ease-in-out;
-    }
+    .deck-grid.shuffling .deck-card-btn { animation: shuffleWiggle 0.4s ease-in-out; }
 
-    /* Spread Result Grids */
-    .grid-1 { display: grid; grid-template-columns: 1fr; max-width: 220px; margin: 0 auto; gap: 12px; }
-    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); max-width: 300px; margin: 0 auto; gap: 12px; }
+    /* Spread Layout Grids */
+    .grid-1 { max-width: 185px; margin: 0 auto; }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; max-width: 340px; margin: 0 auto; }
     .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
-    .grid-auto { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
-    @media (min-width: 480px) {
-      .grid-auto { grid-template-columns: repeat(3, 1fr); }
+    .grid-4 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; max-width: 360px; margin: 0 auto; }
+    @media (min-width: 520px) {
+      .grid-4 { grid-template-columns: repeat(4, 1fr); max-width: 100%; }
+    }
+    .grid-5 { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; }
+    .grid-7 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 7px; }
+    .grid-10 { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; }
+    .grid-12 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+    @media (min-width: 520px) {
+      .grid-12 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
     }
 
-    /* Celtic Cross Grid */
-    .celtic-grid {
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      grid-template-rows: repeat(4, auto);
-      gap: 7px;
-      align-items: center;
-      justify-items: center;
+    /* Notable Patterns Panel */
+    .patterns-panel {
+      padding: 15px;
+      border-radius: 16px;
+      background: linear-gradient(150deg, rgba(27, 20, 51, 0.9), rgba(19, 22, 43, 0.9));
+      border: 1px solid rgba(212, 175, 55, 0.45);
+      box-shadow: 0 0 24px rgba(212, 175, 55, 0.14);
     }
 
-    .celtic-slot {
-      width: 100%;
-      max-width: 78px;
-      aspect-ratio: 2 / 3.35;
-      position: relative;
+    .pattern-item {
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: rgba(11, 13, 23, 0.62);
+      border: 1px solid rgba(212, 175, 55, 0.22);
     }
 
-    .celtic-slot.cross {
-      width: 66%;
-      z-index: 3;
-      transform: rotate(90deg) translateY(6px);
-      opacity: 0.96;
-    }
-
-    .slot-num {
-      position: absolute;
-      top: -6px;
-      left: -6px;
-      width: 18px;
-      height: 18px;
-      border-radius: 999px;
-      background: var(--bg-950);
-      border: 1px solid var(--gold-400);
+    .pattern-title {
+      font-family: var(--font-serif);
+      font-size: 12px;
       color: var(--gold-300);
-      font-size: 9px;
       font-weight: 600;
       display: flex;
       align-items: center;
-      justify-content: center;
-      z-index: 4;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
     }
 
-    /* Spreads List Card */
+    .pattern-desc {
+      font-size: 12px;
+      color: #cbd5e1;
+      margin-top: 4px;
+      line-height: 1.48;
+    }
+
+    /* Spreads List Items */
     .spread-item {
       width: 100%;
       text-align: left;
-      padding: 15px 16px;
+      padding: 14px 16px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      transition: border-color 0.15s ease, transform 0.15s ease;
+      transition: transform 0.15s ease;
     }
 
-    .spread-item:active {
-      transform: scale(0.985);
-    }
+    .spread-item:active { transform: scale(0.985); }
 
     .chevron-circle {
-      width: 34px;
-      height: 34px;
+      width: 32px;
+      height: 32px;
       border-radius: 999px;
       border: 1px solid rgba(212, 175, 55, 0.35);
       background: var(--bg-800);
@@ -694,7 +599,7 @@
       flex-shrink: 0;
     }
 
-    /* Inputs & Filter Chips */
+    /* Inputs & Filters */
     .input-box {
       width: 100%;
       padding: 11px 14px;
@@ -705,19 +610,15 @@
       font-size: 13px;
     }
 
-    .input-box:focus {
-      border-color: rgba(212, 175, 55, 0.6);
-    }
-
-    .input-box::placeholder {
-      color: var(--text-dim);
-    }
+    .input-box:focus { border-color: rgba(212, 175, 55, 0.6); }
+    .input-box::placeholder { color: var(--text-dim); }
 
     .filter-row {
       display: flex;
       gap: 6px;
       overflow-x: auto;
       padding-bottom: 4px;
+      -webkit-overflow-scrolling: touch;
     }
 
     .filter-chip {
@@ -741,26 +642,48 @@
     .progress-row {
       display: flex;
       justify-content: center;
-      gap: 6px;
+      flex-wrap: wrap;
+      gap: 5px;
       margin-top: 10px;
     }
 
     .progress-dot {
       height: 5px;
-      width: 7px;
+      width: 6px;
       border-radius: 999px;
       background: #475569;
-      transition: all 0.2s ease;
     }
 
-    .progress-dot.done {
-      width: 18px;
-      background: var(--gold-400);
+    .progress-dot.done { width: 14px; background: var(--gold-400); }
+    .progress-dot.current { width: 14px; background: rgba(226, 194, 95, 0.5); }
+
+    /* Meta Grid inside Card Detail Modal */
+    .meta-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
     }
 
-    .progress-dot.current {
-      width: 18px;
-      background: rgba(226, 194, 95, 0.5);
+    .meta-box {
+      padding: 9px 11px;
+      border-radius: 10px;
+      background: rgba(11, 13, 23, 0.65);
+      border: 1px solid rgba(212, 175, 55, 0.2);
+    }
+
+    .meta-box-label {
+      font-size: 9px;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--gold-400);
+      font-weight: 600;
+    }
+
+    .meta-box-val {
+      font-size: 12px;
+      color: #e8e9f3;
+      margin-top: 2px;
+      font-weight: 500;
     }
 
     /* Modals */
@@ -768,29 +691,23 @@
       position: fixed;
       inset: 0;
       z-index: 50;
-      background: rgba(0, 0, 0, 0.78);
+      background: rgba(0, 0, 0, 0.8);
       backdrop-filter: blur(5px);
       -webkit-backdrop-filter: blur(5px);
       display: none;
       align-items: flex-end;
       justify-content: center;
-      padding: 0;
     }
 
-    .modal-backdrop.open {
-      display: flex;
-    }
+    .modal-backdrop.open { display: flex; }
 
     @media (min-width: 560px) {
-      .modal-backdrop {
-        align-items: center;
-        padding: 16px;
-      }
+      .modal-backdrop { align-items: center; padding: 16px; }
     }
 
     .modal-sheet {
       width: 100%;
-      max-width: 480px;
+      max-width: 500px;
       max-height: 90vh;
       overflow-y: auto;
       padding: 20px 18px calc(24px + var(--safe-bottom));
@@ -798,40 +715,7 @@
     }
 
     @media (min-width: 560px) {
-      .modal-sheet {
-        border-radius: 20px;
-        padding-bottom: 20px;
-      }
-    }
-
-    .seg-control {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 4px;
-      padding: 4px;
-      border-radius: 12px;
-      background: var(--bg-950);
-      border: 1px solid rgba(148, 163, 184, 0.2);
-    }
-
-    .seg-btn {
-      padding: 8px;
-      border-radius: 8px;
-      font-size: 12px;
-      font-weight: 500;
-      color: var(--text-muted);
-    }
-
-    .seg-btn.active-up {
-      background: rgba(212, 175, 55, 0.2);
-      border: 1px solid rgba(212, 175, 55, 0.45);
-      color: var(--gold-300);
-    }
-
-    .seg-btn.active-rev {
-      background: var(--rose-bg);
-      border: 1px solid var(--rose-border);
-      color: var(--rose-300);
+      .modal-sheet { border-radius: 20px; padding-bottom: 20px; }
     }
 
     /* Toast */
@@ -849,45 +733,51 @@
       opacity: 0;
       pointer-events: none;
       transition: opacity 0.25s ease;
+      white-space: nowrap;
     }
 
-    #toast.show {
-      opacity: 1;
+    #toast.show { opacity: 1; }
+
+    .lib-thumb {
+      position: relative;
+      width: 40px;
+      height: 64px;
+      border-radius: 6px;
+      border: 1px solid rgba(212, 175, 55, 0.42);
+      background: var(--bg-800);
+      overflow: hidden;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
     }
 
-    /* Subtle Fade In */
+    .lib-thumb img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      z-index: 2;
+    }
+
     @keyframes fadeIn {
       from { opacity: 0; transform: translateY(6px); }
       to { opacity: 1; transform: translateY(0); }
     }
 
-    .fade-in {
-      animation: fadeIn 0.25s ease-out forwards;
-    }
+    .fade-in { animation: fadeIn 0.24s ease-out forwards; }
 
     .error-box {
       padding: 16px;
       border-radius: 14px;
-      border: 1px solid rgba(244, 63, 94, 0.5);
-      background: rgba(244, 63, 94, 0.12);
+      border: 1px solid rgba(244, 63, 94, 0.55);
+      background: rgba(244, 63, 94, 0.14);
       color: #fecdd3;
       font-size: 12px;
-      word-break: break-word;
+      line-height: 1.5;
     }
-
-    .note-dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 999px;
-      background: var(--gold-400);
-      flex-shrink: 0;
-    }
-
-    .suit-wands { color: #fcd34d; }
-    .suit-cups { color: #7dd3fc; }
-    .suit-swords { color: #e2e8f0; }
-    .suit-pentacles { color: #6ee7b7; }
-    .suit-major { color: #e2c25f; }
   </style>
 </head>
 <body>
@@ -895,9 +785,8 @@
   <!-- Subtle Starfield Background -->
   <canvas id="starfield"></canvas>
 
-  <!-- Main App Shell -->
+  <!-- App Shell -->
   <div class="app-shell">
-    <!-- Header -->
     <header class="app-header">
       <div class="brand">
         <div class="brand-icon" aria-hidden="true">
@@ -907,20 +796,18 @@
         </div>
         <div>
           <div class="brand-title">Astral Tarot</div>
-          <div id="header-subtitle" class="brand-subtitle">Daily Guidance</div>
+          <div id="header-subtitle" class="brand-subtitle">Card of the Day</div>
         </div>
       </div>
 
-      <button id="global-reversal-btn" data-action="toggle-reversals" class="reversal-btn" type="button">
-        <span class="reversal-dot"></span>
-        <span id="reversal-label">Reversals On</span>
+      <button type="button" id="reversals-btn" class="rev-toggle on" data-action="toggle-reversals" aria-pressed="true">
+        <span>&#8635;</span>
+        <span id="reversals-label">Reversals On</span>
       </button>
     </header>
 
-    <!-- Main Dynamic Content -->
-    <main id="app-content" class="app-main"></main>
+    <main id="main" class="app-main"></main>
 
-    <!-- Bottom Navigation -->
     <nav class="bottom-nav" aria-label="Main navigation">
       <div class="bottom-nav-inner">
         <button type="button" class="nav-btn active" data-action="nav" data-tab="daily">
@@ -933,9 +820,10 @@
 
         <button type="button" class="nav-btn" data-action="nav" data-tab="spreads">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
-            <rect x="3" y="5" width="7" height="12" rx="1.5"/>
-            <rect x="14" y="7" width="7" height="12" rx="1.5"/>
-            <path d="M8.5 3h7a1.5 1.5 0 0 1 1.5 1.5V5"/>
+            <rect x="3" y="3" width="7" height="7" rx="1"/>
+            <rect x="14" y="3" width="7" height="7" rx="1"/>
+            <rect x="3" y="14" width="7" height="7" rx="1"/>
+            <rect x="14" y="14" width="7" height="7" rx="1"/>
           </svg>
           <span>Spreads</span>
         </button>
@@ -969,15 +857,15 @@
     <div class="glass modal-sheet fade-in stack-md">
       <div class="row-between">
         <h3 class="heading-lg">Save Reading</h3>
-        <button type="button" class="btn-ghost" data-action="close-save-modal" aria-label="Close">✕</button>
+        <button type="button" class="btn-ghost" data-action="close-save-modal" aria-label="Close">&#10005;</button>
       </div>
       <div>
-        <label style="display:block;font-size:11px;color:#cbd5e1;margin-bottom:6px;">Question / Intention</label>
-        <input id="save-question" type="text" class="input-box" placeholder="e.g., What should I focus on this week?" />
+        <label style="display:block;font-size:11px;color:#cbd5e1;margin-bottom:6px;">Question / Context</label>
+        <input id="save-question" type="text" class="input-box" placeholder="e.g., What energy guides this week?" />
       </div>
       <div>
         <label style="display:block;font-size:11px;color:#cbd5e1;margin-bottom:6px;">Personal Notes</label>
-        <textarea id="save-notes" rows="4" class="input-box" style="resize:none;" placeholder="Capture your intuition, symbols noticed, or context..."></textarea>
+        <textarea id="save-notes" rows="4" class="input-box" style="resize:none;" placeholder="Record patterns, intuition, or reflections..."></textarea>
       </div>
       <div class="row-between" style="gap:10px;">
         <button type="button" class="btn-outline flex-1" data-action="close-save-modal">Cancel</button>
@@ -994,481 +882,952 @@
       'use strict';
 
       /* ============================================================
-         1. COMPLETE 78-CARD RIDER-WAITE-SMITH DATASET
+         1. NUMEROLOGY, SUIT & ASTROLOGICAL LOOKUP TABLES
          ============================================================ */
-      var TAROT_CARDS = [
-        // Major Arcana (0 - 21)
-        { id: 0, name: "The Fool", arcana: "Major", suit: "Major", numeral: "0", element: "Air", keywords: ["Beginnings", "Innocence", "Spontaneity", "Leap of Faith"], upright: "New beginnings, optimism, trust in life, embracing the unknown with an open heart and free spirit.", reversed: "Recklessness, naivety, hesitation, poor judgment, or holding back out of fear of the unknown." },
-        { id: 1, name: "The Magician", arcana: "Major", suit: "Major", numeral: "I", element: "Air", keywords: ["Manifestation", "Willpower", "Skill", "Action"], upright: "You have all the tools and resources you need. Focused intention transforms ideas into reality.", reversed: "Manipulation, scattered energy, untapped talents, or trickery and self-doubt." },
-        { id: 2, name: "The High Priestess", arcana: "Major", suit: "Major", numeral: "II", element: "Water", keywords: ["Intuition", "Mystery", "Subconscious", "Stillness"], upright: "Listen to your inner voice. Trust your intuition and look beneath the surface for hidden truths.", reversed: "Secrets, ignoring inner guidance, disconnection from intuition, or surface-level thinking." },
-        { id: 3, name: "The Empress", arcana: "Major", suit: "Major", numeral: "III", element: "Earth", keywords: ["Abundance", "Nurturing", "Creativity", "Nature"], upright: "Fertility, creative expression, comfort, and nurturing growth. Embrace beauty and sensory pleasure.", reversed: "Creative block, neglecting self-care, over-protectiveness, or dependence on others." },
-        { id: 4, name: "The Emperor", arcana: "Major", suit: "Major", numeral: "IV", element: "Fire", keywords: ["Structure", "Authority", "Stability", "Protection"], upright: "Establish order, boundaries, and strong foundations. Lead with discipline, logic, and steadiness.", reversed: "Rigidity, excessive control, stubbornness, or a lack of structure and accountability." },
-        { id: 5, name: "The Hierophant", arcana: "Major", suit: "Major", numeral: "V", element: "Earth", keywords: ["Tradition", "Wisdom", "Guidance", "Beliefs"], upright: "Spiritual wisdom, established traditions, mentorship, and learning within a shared community or system.", reversed: "Rebellion, questioning dogma, forging your own path, or breaking free from outdated norms." },
-        { id: 6, name: "The Lovers", arcana: "Major", suit: "Major", numeral: "VI", element: "Air", keywords: ["Harmony", "Choices", "Alignment", "Connection"], upright: "Deep connection, mutual respect, and meaningful choices aligned with your core values.", reversed: "Disharmony, imbalance, avoiding a difficult choice, or misalignment of values." },
-        { id: 7, name: "The Chariot", arcana: "Major", suit: "Major", numeral: "VII", element: "Water", keywords: ["Determination", "Victory", "Control", "Momentum"], upright: "Success through willpower, focus, and perseverance. Harness opposing forces to move forward.", reversed: "Lack of direction, aggression, feeling stalled, or trying to force an outcome prematurely." },
-        { id: 8, name: "Strength", arcana: "Major", suit: "Major", numeral: "VIII", element: "Fire", keywords: ["Courage", "Compassion", "Patience", "Inner Power"], upright: "Gentle mastery over raw impulses. True strength comes from patience, empathy, and quiet confidence.", reversed: "Self-doubt, impatience, raw emotion taking over, or feeling drained of courage." },
-        { id: 9, name: "The Hermit", arcana: "Major", suit: "Major", numeral: "IX", element: "Earth", keywords: ["Solitude", "Introspection", "Guidance", "Wisdom"], upright: "Step back from the noise to seek inner clarity. Quiet reflection illuminates your next step.", reversed: "Isolation, loneliness, avoiding reflection, or withdrawing too far from the world." },
-        { id: 10, name: "Wheel of Fortune", arcana: "Major", suit: "Major", numeral: "X", element: "Fire", keywords: ["Cycles", "Fate", "Change", "Turning Point"], upright: "A turning point brings shifting fortunes and new cycles. Stay adaptable and welcome change.", reversed: "Bad luck, resistance to change, repeating old patterns, or feeling out of control." },
-        { id: 11, name: "Justice", arcana: "Major", suit: "Major", numeral: "XI", element: "Air", keywords: ["Truth", "Fairness", "Balance", "Accountability"], upright: "Cause and effect, honesty, and balanced judgment. Act with integrity and accept responsibility.", reversed: "Unfairness, dishonesty, avoiding accountability, or clouded judgment." },
-        { id: 12, name: "The Hanged Man", arcana: "Major", suit: "Major", numeral: "XII", element: "Water", keywords: ["Surrender", "Perspective", "Pause", "Letting Go"], upright: "Pause and view things from a new angle. Growth comes from willing surrender rather than struggle.", reversed: "Stalling, martyrdom, resistance to letting go, or needless delay." },
-        { id: 13, name: "Death", arcana: "Major", suit: "Major", numeral: "XIII", element: "Water", keywords: ["Transformation", "Endings", "Rebirth", "Release"], upright: "A profound ending clears space for necessary rebirth. Release what has outlived its purpose.", reversed: "Resisting inevitable change, clinging to the past, or stagnation." },
-        { id: 14, name: "Temperance", arcana: "Major", suit: "Major", numeral: "XIV", element: "Fire", keywords: ["Balance", "Moderation", "Harmony", "Alchemy"], upright: "Patience, synthesis, and inner calm. Blend opposing energies to find the middle path.", reversed: "Imbalance, excess, impatience, or clashing priorities." },
-        { id: 15, name: "The Devil", arcana: "Major", suit: "Major", numeral: "XV", element: "Earth", keywords: ["Attachment", "Shadow", "Temptation", "Bondage"], upright: "Unhealthy attachments, materialism, or feeling trapped by habits. Recognize that the chains are removable.", reversed: "Breaking free, reclaiming power, releasing limiting beliefs, and facing your shadow." },
-        { id: 16, name: "The Tower", arcana: "Major", suit: "Major", numeral: "XVI", element: "Fire", keywords: ["Upheaval", "Revelation", "Awakening", "Collapse"], upright: "Sudden disruption dismantles false foundations. Though intense, it reveals essential truth.", reversed: "Avoiding necessary change, fear of disaster, or internal upheaval." },
-        { id: 17, name: "The Star", arcana: "Major", suit: "Major", numeral: "XVII", element: "Air", keywords: ["Hope", "Renewal", "Serenity", "Inspiration"], upright: "Healing, renewed faith, and gentle optimism after a storm. Trust in the light guiding you forward.", reversed: "Hopelessness, disconnection, disillusionment, or neglecting spiritual renewal." },
-        { id: 18, name: "The Moon", arcana: "Major", suit: "Major", numeral: "XVIII", element: "Water", keywords: ["Illusion", "Dreams", "Intuition", "Uncertainty"], upright: "Things are not entirely as they appear. Navigate uncertainty through intuition and dreamwork.", reversed: "Clarity emerging, releasing fear, uncovering deception, or confusion fading." },
-        { id: 19, name: "The Sun", arcana: "Major", suit: "Major", numeral: "XIX", element: "Fire", keywords: ["Joy", "Vitality", "Success", "Clarity"], upright: "Warmth, abundance, confidence, and radiant clarity. Celebrate your progress and authenticity.", reversed: "Temporary cloudiness, dimmed optimism, unrealistic expectations, or delayed joy." },
-        { id: 20, name: "Judgement", arcana: "Major", suit: "Major", numeral: "XX", element: "Fire", keywords: ["Awakening", "Reckoning", "Calling", "Renewal"], upright: "A higher calling invites reflection, forgiveness, and stepping into your next chapter.", reversed: "Self-doubt, ignoring a wake-up call, harsh self-criticism, or living in regret." },
-        { id: 21, name: "The World", arcana: "Major", suit: "Major", numeral: "XXI", element: "Earth", keywords: ["Completion", "Wholeness", "Fulfillment", "Integration"], upright: "A major cycle completes in harmony and accomplishment. You are ready for a new horizon.", reversed: "Unfinished business, seeking closure, or feeling one step short of completion." },
+      var RANK_NUMEROLOGY = {
+        1: 'One / Ace — Seed of raw potential, singular spark, pure initiation, and untapped unity.',
+        2: 'Two — Duality, partnership, balance, tension between opposites, and deliberate choice.',
+        3: 'Three — Synthesis, creative expression, collaboration, growth, and first visible results.',
+        4: 'Four — Stability, structure, consolidation, grounding foundations, and protective pause.',
+        5: 'Five — Disruption, challenge, change, friction, and necessary adaptation.',
+        6: 'Six — Harmony, reciprocity, recovery, transition, and restoring equilibrium.',
+        7: 'Seven — Reflection, assessment, courage, strategy, and testing deeper conviction.',
+        8: 'Eight — Movement, mastery, power, focus, momentum, and directed effort.',
+        9: 'Nine — Culmination, solitude, resilience, inner wisdom, and nearing completion.',
+        10: 'Ten — Completion, peak intensity, legacy, full cycle, and readiness for rebirth.',
+        11: 'Page (Student) — Curious beginner energy, fresh news, exploration, and open learning.',
+        12: 'Knight (Seeker) — Driven action, pursuit, motion, and single-minded momentum.',
+        13: 'Queen (Nurturer) — Inward mastery, receptive wisdom, emotional intelligence, and holding space.',
+        14: 'King (Architect) — Outward mastery, authority, strategic command, and mature leadership.'
+      };
 
-        // Wands (22 - 35)
-        { id: 22, name: "Ace of Wands", arcana: "Minor", suit: "Wands", numeral: "A", element: "Fire", keywords: ["Spark", "Inspiration", "Potential", "Drive"], upright: "A fresh surge of creative energy, passion, or a bold new idea ready to ignite.", reversed: "Delayed starts, low motivation, creative block, or lack of direction." },
-        { id: 23, name: "Two of Wands", arcana: "Minor", suit: "Wands", numeral: "II", element: "Fire", keywords: ["Planning", "Vision", "Expansion", "Choice"], upright: "Looking ahead to wider horizons. Weighing options and preparing to step beyond your comfort zone.", reversed: "Fear of the unknown, playing it too safe, or poor long-term planning." },
-        { id: 24, name: "Three of Wands", arcana: "Minor", suit: "Wands", numeral: "III", element: "Fire", keywords: ["Foresight", "Momentum", "Progress", "Opportunity"], upright: "Early efforts are taking shape. Expansion, collaboration, and opportunities on the horizon.", reversed: "Delays, setbacks in plans, or impatience with slow progress." },
-        { id: 25, name: "Four of Wands", arcana: "Minor", suit: "Wands", numeral: "IV", element: "Fire", keywords: ["Celebration", "Harmony", "Home", "Milestone"], upright: "Joyful gatherings, stability, and celebrating a well-earned milestone with loved ones.", reversed: "Tension at home, instability, or feeling disconnected from community." },
-        { id: 26, name: "Five of Wands", arcana: "Minor", suit: "Wands", numeral: "V", element: "Fire", keywords: ["Conflict", "Competition", "Friction", "Tension"], upright: "Scattered energies, clashing opinions, or healthy competition pushing you to sharpen your skills.", reversed: "Avoiding conflict, inner tension, or resolving disputes and finding common ground." },
-        { id: 27, name: "Six of Wands", arcana: "Minor", suit: "Wands", numeral: "VI", element: "Fire", keywords: ["Victory", "Recognition", "Confidence", "Progress"], upright: "Public recognition, triumph after effort, and rising self-confidence.", reversed: "Delayed success, seeking external validation, or ego tripping." },
-        { id: 28, name: "Seven of Wands", arcana: "Minor", suit: "Wands", numeral: "VII", element: "Fire", keywords: ["Perseverance", "Defense", "Stand Ground", "Courage"], upright: "Holding your ground against challenges. Defend your values and boundaries with conviction.", reversed: "Feeling overwhelmed, giving up too easily, or defensive exhaustion." },
-        { id: 29, name: "Eight of Wands", arcana: "Minor", suit: "Wands", numeral: "VIII", element: "Fire", keywords: ["Speed", "Action", "Movement", "News"], upright: "Swift developments, clear momentum, travel, or rapid communication arriving.", reversed: "Delays, frustration, miscommunication, or moving too fast without thinking." },
-        { id: 30, name: "Nine of Wands", arcana: "Minor", suit: "Wands", numeral: "IX", element: "Fire", keywords: ["Resilience", "Persistence", "Boundaries", "Endurance"], upright: "You are close to the finish line. Draw on your resilience and protect your hard-won progress.", reversed: "Burnout, stubbornness, paranoia, or refusing to ask for help." },
-        { id: 31, name: "Ten of Wands", arcana: "Minor", suit: "Wands", numeral: "X", element: "Fire", keywords: ["Burden", "Responsibility", "Overload", "Duty"], upright: "Carrying too much at once. Hard work pays off, but it is time to delegate or lighten the load.", reversed: "Releasing burdens, avoiding responsibility, or collapsing under stress." },
-        { id: 32, name: "Page of Wands", arcana: "Minor", suit: "Wands", numeral: "Pg", element: "Fire", keywords: ["Curiosity", "Exploration", "Enthusiasm", "News"], upright: "Playful curiosity, a spark of adventure, and eager exploration of new ideas.", reversed: "Restlessness, lack of follow-through, or impatient, hasty decisions." },
-        { id: 33, name: "Knight of Wands", arcana: "Minor", suit: "Wands", numeral: "Kn", element: "Fire", keywords: ["Passion", "Adventure", "Impulsiveness", "Energy"], upright: "Bold, energetic pursuit of a goal. Fearless momentum, charm, and daring action.", reversed: "Recklessness, frustration, hot temper, or scattered, unfinished quests." },
-        { id: 34, name: "Queen of Wands", arcana: "Minor", suit: "Wands", numeral: "Qu", element: "Fire", keywords: ["Confidence", "Warmth", "Independence", "Vitality"], upright: "Radiant confidence, charismatic warmth, and fearless self-expression.", reversed: "Insecurity, jealousy, demanding behavior, or dimmed creative spark." },
-        { id: 35, name: "King of Wands", arcana: "Minor", suit: "Wands", numeral: "Ki", element: "Fire", keywords: ["Vision", "Leadership", "Honor", "Boldness"], upright: "Visionary leadership, entrepreneurial drive, and inspiring others through purposeful action.", reversed: "Arrogance, impulsive leadership, high expectations, or controlling energy." },
+      var REPEAT_NUMBER_MEANINGS = {
+        0: 'Infinite potential and leap-of-faith resets.',
+        1: 'Aces / Ones — Powerful new beginnings, fresh seeds, and sudden sparks arriving simultaneously.',
+        2: 'Twos — Balancing acts, decisions, partnerships, and mirroring forces at play.',
+        3: 'Threes — Creative expansion, teamwork, visibility, and growing momentum.',
+        4: 'Fours — Structure, consolidation, stability, or feeling boxed into routine.',
+        5: 'Fives — Upheaval, friction, turning points, and breaking out of stagnant patterns.',
+        6: 'Sixes — Harmony, healing, nostalgic transitions, and mutual exchange.',
+        7: 'Sevens — Inner assessment, strategy, testing boundaries, and seeking deeper truth.',
+        8: 'Eights — Swift motion, mastery, discipline, and concentrated effort.',
+        9: 'Nines — Culmination, independence, deep reflection, and preparing to close a cycle.',
+        10: 'Tens — Major endings, peak intensity, and stepping onto the threshold of a new chapter.'
+      };
 
-        // Cups (36 - 49)
-        { id: 36, name: "Ace of Cups", arcana: "Minor", suit: "Cups", numeral: "A", element: "Water", keywords: ["Love", "Compassion", "Intuition", "Emotional Start"], upright: "An overflowing of emotional renewal, love, empathy, or creative inspiration.", reversed: "Emotional blockage, suppressed feelings, or pouring energy into an empty cup." },
-        { id: 37, name: "Two of Cups", arcana: "Minor", suit: "Cups", numeral: "II", element: "Water", keywords: ["Partnership", "Harmony", "Connection", "Unity"], upright: "Mutual affection, balanced partnership, and heartfelt connection with another.", reversed: "Misalignment, broken communication, imbalance, or self-love needed." },
-        { id: 38, name: "Three of Cups", arcana: "Minor", suit: "Cups", numeral: "III", element: "Water", keywords: ["Friendship", "Joy", "Community", "Celebration"], upright: "Shared joy, supportive friendships, collaboration, and lighthearted celebration.", reversed: "Overindulgence, gossip, social exhaustion, or feeling left out." },
-        { id: 39, name: "Four of Cups", arcana: "Minor", suit: "Cups", numeral: "IV", element: "Water", keywords: ["Apathy", "Contemplation", "Withdrawal", "Reevaluation"], upright: "Feeling uninspired or disengaged. Take quiet time to reflect before dismissing a subtle offer.", reversed: "Renewed interest, emerging from apathy, or noticing a new opportunity." },
-        { id: 40, name: "Five of Cups", arcana: "Minor", suit: "Cups", numeral: "V", element: "Water", keywords: ["Grief", "Regret", "Loss", "Perspective"], upright: "Acknowledging disappointment or loss, while remembering that support and hope still remain behind you.", reversed: "Acceptance, moving forward, forgiveness, and shifting focus to what remains." },
-        { id: 41, name: "Six of Cups", arcana: "Minor", suit: "Cups", numeral: "VI", element: "Water", keywords: ["Nostalgia", "Memories", "Kindness", "Innocence"], upright: "Sweet memories, revisiting the past, simple joys, and heartfelt generosity.", reversed: "Living in the past, unrealistic nostalgia, or growing beyond old attachments." },
-        { id: 42, name: "Seven of Cups", arcana: "Minor", suit: "Cups", numeral: "VII", element: "Water", keywords: ["Choices", "Illusion", "Daydreaming", "Possibilities"], upright: "Many enticing options appear—some real, some illusion. Ground yourself before choosing.", reversed: "Clarity, narrowing options, facing reality, or releasing fantasy." },
-        { id: 43, name: "Eight of Cups", arcana: "Minor", suit: "Cups", numeral: "VIII", element: "Water", keywords: ["Walking Away", "Seeking", "Transition", "Depth"], upright: "Leaving behind what no longer fulfills you to search for deeper meaning and emotional truth.", reversed: "Hesitation to move on, fear of leaving, or aimless drifting." },
-        { id: 44, name: "Nine of Cups", arcana: "Minor", suit: "Cups", numeral: "IX", element: "Water", keywords: ["Contentment", "Wishes", "Satisfaction", "Gratitude"], upright: "Emotional fulfillment, gratitude, and a wish coming to fruition. Savor the moment.", reversed: "Hollow satisfaction, greed, complacency, or seeking happiness only outside yourself." },
-        { id: 45, name: "Ten of Cups", arcana: "Minor", suit: "Cups", numeral: "X", element: "Water", keywords: ["Harmony", "Fulfillment", "Family", "Peace"], upright: "Lasting emotional peace, loving harmony, and deep alignment with your heart's desires.", reversed: "Misaligned values, domestic tension, or idealizing an unattainable picture." },
-        { id: 46, name: "Page of Cups", arcana: "Minor", suit: "Cups", numeral: "Pg", element: "Water", keywords: ["Wonder", "Sensitivity", "Message", "Creativity"], upright: "Gentle intuition, creative curiosity, or a sweet emotional message arriving.", reversed: "Emotional immaturity, moodiness, or ignoring intuitive nudges." },
-        { id: 47, name: "Knight of Cups", arcana: "Minor", suit: "Cups", numeral: "Kn", element: "Water", keywords: ["Romance", "Idealism", "Charm", "Invitation"], upright: "Following your heart with grace, imagination, and romantic or artistic idealism.", reversed: "Unrealistic expectations, mood swings, or being swept away by fantasy." },
-        { id: 48, name: "Queen of Cups", arcana: "Minor", suit: "Cups", numeral: "Qu", element: "Water", keywords: ["Empathy", "Intuition", "Calm", "Compassion"], upright: "Deep emotional wisdom, compassionate listening, and serene intuitive clarity.", reversed: "Emotional overwhelm, codependency, or weak personal boundaries." },
-        { id: 49, name: "King of Cups", arcana: "Minor", suit: "Cups", numeral: "Ki", element: "Water", keywords: ["Balance", "Diplomacy", "Wisdom", "Composure"], upright: "Emotional mastery, calm diplomacy, and balancing heart and mind during turbulent times.", reversed: "Suppressed emotion, manipulation, volatility, or emotional detachment." },
+      var SUIT_META = {
+        Major: {
+          element: 'Spirit',
+          suitInfo: 'Major Arcana — Archetypal life lessons, karmic turning points, and profound soul themes beyond everyday routine.'
+        },
+        Wands: {
+          element: 'Fire',
+          suitInfo: 'Suit of Wands (Fire) — Governs passion, willpower, creativity, ambition, inspiration, and bold action.'
+        },
+        Cups: {
+          element: 'Water',
+          suitInfo: 'Suit of Cups (Water) — Governs emotions, intuition, relationships, compassion, dreams, and inner flow.'
+        },
+        Swords: {
+          element: 'Air',
+          suitInfo: 'Suit of Swords (Air) — Governs intellect, truth, communication, logic, conflict, and mental clarity.'
+        },
+        Pentacles: {
+          element: 'Earth',
+          suitInfo: 'Suit of Pentacles (Earth) — Governs material reality, finances, health, craft, home, and tangible growth.'
+        }
+      };
 
-        // Swords (50 - 63)
-        { id: 50, name: "Ace of Swords", arcana: "Minor", suit: "Swords", numeral: "A", element: "Air", keywords: ["Clarity", "Breakthrough", "Truth", "Insight"], upright: "A sharp mental breakthrough, clear truth, and decisive insight cutting through confusion.", reversed: "Clouded thinking, miscommunication, harsh words, or confusion." },
-        { id: 51, name: "Two of Swords", arcana: "Minor", suit: "Swords", numeral: "II", element: "Air", keywords: ["Stalemate", "Indecision", "Balance", "Pause"], upright: "A delicate stalemate requiring honest reflection before removing the blindfold and choosing.", reversed: "Information overload, decision made, or inability to stay neutral any longer." },
-        { id: 52, name: "Three of Swords", arcana: "Minor", suit: "Swords", numeral: "III", element: "Air", keywords: ["Heartbreak", "Sorrow", "Truth", "Release"], upright: "Painful clarity, grief, or disappointment that ultimately clears the air for healing.", reversed: "Releasing pain, slow recovery, forgiveness, or holding onto old hurt." },
-        { id: 53, name: "Four of Swords", arcana: "Minor", suit: "Swords", numeral: "IV", element: "Air", keywords: ["Rest", "Recovery", "Stillness", "Sanctuary"], upright: "Take deliberate rest and mental stillness to restore your strength before acting again.", reversed: "Restlessness, burnout from pushing too hard, or slowly re-engaging with life." },
-        { id: 54, name: "Five of Swords", arcana: "Minor", suit: "Swords", numeral: "V", element: "Air", keywords: ["Tension", "Hollow Win", "Ego", "Disagreement"], upright: "Winning an argument at the cost of harmony. Choose your battles wisely.", reversed: "Reconciliation, letting go of resentment, or stepping away from ego clashes." },
-        { id: 55, name: "Six of Swords", arcana: "Minor", suit: "Swords", numeral: "VI", element: "Air", keywords: ["Transition", "Moving On", "Calm Waters", "Healing"], upright: "Quietly leaving turbulent waters behind for a calmer, more hopeful phase.", reversed: "Unresolved baggage, resisting transition, or feeling stuck between phases." },
-        { id: 56, name: "Seven of Swords", arcana: "Minor", suit: "Swords", numeral: "VII", element: "Air", keywords: ["Strategy", "Stealth", "Independence", "Caution"], upright: "Strategic thinking, acting quietly, or questioning whether someone is being fully transparent.", reversed: "Confession, coming clean, self-deception, or abandoning an unsustainable shortcut." },
-        { id: 57, name: "Eight of Swords", arcana: "Minor", suit: "Swords", numeral: "VIII", element: "Air", keywords: ["Restriction", "Self-Doubt", "Mind Trap", "Fear"], upright: "Feeling trapped by limiting beliefs or fear—yet the path out is open once perspective shifts.", reversed: "Freedom, empowerment, releasing self-imposed limits, and finding clarity." },
-        { id: 58, name: "Nine of Swords", arcana: "Minor", suit: "Swords", numeral: "IX", element: "Air", keywords: ["Anxiety", "Worry", "Overthinking", "Nightmares"], upright: "Sleepless worry and spiraling thoughts. Reality is rarely as harsh as late-night fears suggest.", reversed: "Reaching out for help, easing anxiety, facing fears, and finding morning relief." },
-        { id: 59, name: "Ten of Swords", arcana: "Minor", suit: "Swords", numeral: "X", element: "Air", keywords: ["Ending", "Rock Bottom", "Closure", "Dawn"], upright: "A painful cycle reaches its absolute end, making room for a genuine fresh start.", reversed: "Recovery, refusing to stay down, or lingering fear of a past ending." },
-        { id: 60, name: "Page of Swords", arcana: "Minor", suit: "Swords", numeral: "Pg", element: "Air", keywords: ["Curiosity", "Alertness", "Truth", "Wit"], upright: "A sharp, inquisitive mind eager to ask questions, learn quickly, and speak candidly.", reversed: "Gossip, hasty words, scattered thoughts, or defensiveness." },
-        { id: 61, name: "Knight of Swords", arcana: "Minor", suit: "Swords", numeral: "Kn", element: "Air", keywords: ["Drive", "Directness", "Ambition", "Speed"], upright: "Swift, decisive mental action and laser focus—just remember to pause for empathy.", reversed: "Impatience, bluntness, tunnel vision, or rushing without a plan." },
-        { id: 62, name: "Queen of Swords", arcana: "Minor", suit: "Swords", numeral: "Qu", element: "Air", keywords: ["Clarity", "Boundaries", "Independence", "Truth"], upright: "Clear-eyed discernment, honest communication, and strong yet fair personal boundaries.", reversed: "Coldness, overly critical judgment, or emotional guardedness." },
-        { id: 63, name: "King of Swords", arcana: "Minor", suit: "Swords", numeral: "Ki", element: "Air", keywords: ["Intellect", "Authority", "Objectivity", "Ethics"], upright: "Sound judgment, intellectual authority, and calm, ethical decision-making.", reversed: "Tyranny, rigid logic, manipulation, or misusing authority." },
-
-        // Pentacles (64 - 77)
-        { id: 64, name: "Ace of Pentacles", arcana: "Minor", suit: "Pentacles", numeral: "A", element: "Earth", keywords: ["Opportunity", "Prosperity", "Grounding", "Seed"], upright: "A tangible new opportunity for stability, abundance, health, or practical growth.", reversed: "Missed opportunity, poor planning, or financial hesitation." },
-        { id: 65, name: "Two of Pentacles", arcana: "Minor", suit: "Pentacles", numeral: "II", element: "Earth", keywords: ["Balance", "Adaptability", "Priorities", "Flow"], upright: "Juggling multiple responsibilities with grace, flexibility, and steady rhythm.", reversed: "Overwhelmed, dropping balls, poor time management, or imbalance." },
-        { id: 66, name: "Three of Pentacles", arcana: "Minor", suit: "Pentacles", numeral: "III", element: "Earth", keywords: ["Teamwork", "Craft", "Collaboration", "Skill"], upright: "Building something lasting through teamwork, mastery, and shared expertise.", reversed: "Lack of teamwork, misaligned goals, or unappreciated effort." },
-        { id: 67, name: "Four of Pentacles", arcana: "Minor", suit: "Pentacles", numeral: "IV", element: "Earth", keywords: ["Security", "Saving", "Control", "Stability"], upright: "Protecting resources and building stability, while remaining mindful not to cling too tightly.", reversed: "Generosity, loosening control, fear of loss, or overspending." },
-        { id: 68, name: "Five of Pentacles", arcana: "Minor", suit: "Pentacles", numeral: "V", element: "Earth", keywords: ["Hardship", "Scarcity", "Isolation", "Support"], upright: "Feeling left out in the cold financially or emotionally—help is closer than it appears.", reversed: "Recovery, finding support, improving stability, and releasing scarcity mindset." },
-        { id: 69, name: "Six of Pentacles", arcana: "Minor", suit: "Pentacles", numeral: "VI", element: "Earth", keywords: ["Generosity", "Sharing", "Reciprocity", "Charity"], upright: "Balanced giving and receiving, generosity of spirit, and fair exchange.", reversed: "One-sided giving, strings attached, debt, or imbalance in generosity." },
-        { id: 70, name: "Seven of Pentacles", arcana: "Minor", suit: "Pentacles", numeral: "VII", element: "Earth", keywords: ["Patience", "Investment", "Assessment", "Harvest"], upright: "Pause to evaluate the seeds you have planted. Steady patience yields lasting growth.", reversed: "Impatience, wasted effort, or questioning whether a project is worth continuing." },
-        { id: 71, name: "Eight of Pentacles", arcana: "Minor", suit: "Pentacles", numeral: "VIII", element: "Earth", keywords: ["Diligence", "Mastery", "Focus", "Craftsmanship"], upright: "Dedicated practice, attention to detail, and steadily honing your craft.", reversed: "Perfectionism, boredom, rushing quality, or lack of focus." },
-        { id: 72, name: "Nine of Pentacles", arcana: "Minor", suit: "Pentacles", numeral: "IX", element: "Earth", keywords: ["Abundance", "Independence", "Refinement", "Self-Reliance"], upright: "Self-sufficient comfort, grace, and enjoying the fruits of your disciplined effort.", reversed: "Overwork, financial dependency, or focusing only on appearances." },
-        { id: 73, name: "Ten of Pentacles", arcana: "Minor", suit: "Pentacles", numeral: "X", element: "Earth", keywords: ["Legacy", "Wealth", "Family", "Permanence"], upright: "Long-term security, generational roots, and lasting material and familial abundance.", reversed: "Financial instability, family disputes, or fleeting success." },
-        { id: 74, name: "Page of Pentacles", arcana: "Minor", suit: "Pentacles", numeral: "Pg", element: "Earth", keywords: ["Study", "Diligence", "Manifestation", "Grounded"], upright: "Practical curiosity, setting realistic goals, and starting a promising new study or venture.", reversed: "Procrastination, lack of focus, or neglecting practical details." },
-        { id: 75, name: "Knight of Pentacles", arcana: "Minor", suit: "Pentacles", numeral: "Kn", element: "Earth", keywords: ["Reliability", "Routine", "Persistence", "Duty"], upright: "Slow, steady, reliable progress. Honoring commitments with patience and integrity.", reversed: "Stubbornness, stagnation, perfectionism, or avoiding risk." },
-        { id: 76, name: "Queen of Pentacles", arcana: "Minor", suit: "Pentacles", numeral: "Qu", element: "Earth", keywords: ["Nurturing", "Practical", "Comfort", "Resourceful"], upright: "Grounded warmth, practical generosity, and creating a cozy, thriving sanctuary.", reversed: "Neglecting self-care, overextending for others, or financial worry." },
-        { id: 77, name: "King of Pentacles", arcana: "Minor", suit: "Pentacles", numeral: "Ki", element: "Earth", keywords: ["Abundance", "Stewardship", "Reliability", "Success"], upright: "Calm, generous mastery of material resources, business wisdom, and steady leadership.", reversed: "Materialism, rigidity, stubbornness, or neglecting emotional needs." }
-      ];
-
-      /* ============================================================
-         2. SPREAD DEFINITIONS (ALL 9 SPREADS)
-         ============================================================ */
-      var SPREADS = {
-        daily: {
-          id: "daily",
-          name: "Card of the Day",
-          desc: "A single focal card to illuminate today's energy and guidance.",
-          positions: [
-            { name: "Today's Guidance", desc: "The core energy, lesson, or focus for your day." }
-          ]
+      var DECAN_SIGNS = {
+        Wands: {
+          1: 'Root of Fire (Aries / Leo / Sagittarius)',
+          2: 'Mars in Aries', 3: 'Sun in Aries', 4: 'Venus in Aries',
+          5: 'Saturn in Leo', 6: 'Jupiter in Leo', 7: 'Mars in Leo',
+          8: 'Mercury in Sagittarius', 9: 'Moon in Sagittarius', 10: 'Saturn in Sagittarius',
+          11: 'Earth of Fire', 12: 'Air of Fire (Sagittarius)', 13: 'Water of Fire (Aries)', 14: 'Fire of Fire (Leo)'
         },
-        ppf: {
-          id: "ppf",
-          name: "Past, Present, Future",
-          desc: "A classic 3-card arc tracing how your situation unfolds.",
-          positions: [
-            { name: "Past", desc: "Root influences or events shaping where you are now." },
-            { name: "Present", desc: "Current energies, mindset, and immediate circumstances." },
-            { name: "Future", desc: "Likely direction or outcome on your current path." }
-          ]
+        Cups: {
+          1: 'Root of Water (Cancer / Scorpio / Pisces)',
+          2: 'Venus in Cancer', 3: 'Mercury in Cancer', 4: 'Moon in Cancer',
+          5: 'Mars in Scorpio', 6: 'Sun in Scorpio', 7: 'Venus in Scorpio',
+          8: 'Saturn in Pisces', 9: 'Jupiter in Pisces', 10: 'Mars in Pisces',
+          11: 'Earth of Water', 12: 'Air of Water (Pisces)', 13: 'Water of Water (Cancer)', 14: 'Fire of Water (Scorpio)'
         },
-        mbs: {
-          id: "mbs",
-          name: "Mind, Body, Spirit",
-          desc: "A grounding 3-card check-in for holistic alignment.",
-          positions: [
-            { name: "Mind", desc: "Current thoughts, beliefs, and mental clarity." },
-            { name: "Body", desc: "Physical energy, health, and practical environment." },
-            { name: "Spirit", desc: "Intuition, inner growth, and soul alignment." }
-          ]
+        Swords: {
+          1: 'Root of Air (Gemini / Libra / Aquarius)',
+          2: 'Moon in Libra', 3: 'Saturn in Libra', 4: 'Jupiter in Libra',
+          5: 'Venus in Aquarius', 6: 'Mercury in Aquarius', 7: 'Moon in Aquarius',
+          8: 'Jupiter in Gemini', 9: 'Mars in Gemini', 10: 'Sun in Gemini',
+          11: 'Earth of Air', 12: 'Air of Air (Gemini)', 13: 'Water of Air (Libra)', 14: 'Fire of Air (Aquarius)'
         },
-        shadow: {
-          id: "shadow",
-          name: "Shadow / Check-In",
-          desc: "A gentle 4-card reflection to uncover blindspots and emotional needs.",
-          positions: [
-            { name: "Conscious Focus", desc: "What is currently front-of-mind and receiving your attention." },
-            { name: "Blindspot / Shadow", desc: "What is hidden beneath the surface or being avoided." },
-            { name: "Emotional Need", desc: "What your heart truly needs for nourishment right now." },
-            { name: "Integration", desc: "A grounded step to bring awareness into balance." }
-          ]
-        },
-        project: {
-          id: "project",
-          name: "Project / Creative Spark",
-          desc: "A 5-card spread to clarify vision, momentum, and creative blocks.",
-          positions: [
-            { name: "Core Vision", desc: "The true essence and potential of what you are creating." },
-            { name: "Main Challenge", desc: "The primary hurdle, block, or tension to navigate." },
-            { name: "Hidden Support", desc: "Resources, allies, or strengths working in your favor." },
-            { name: "Next Action", desc: "The most aligned, practical step to take next." },
-            { name: "Potential Outcome", desc: "Where this creative path leads if nurtured steadily." }
-          ]
-        },
-        decision: {
-          id: "decision",
-          name: "Decision / Crossroads",
-          desc: "A 5-card layout to compare two distinct paths with clarity.",
-          positions: [
-            { name: "Current Situation", desc: "The core context surrounding the choice you face." },
-            { name: "Path A", desc: "Likely energy and developments if you take the first option." },
-            { name: "Path B", desc: "Likely energy and developments if you take the second option." },
-            { name: "What to Consider", desc: "A key factor, value, or detail you may be overlooking." },
-            { name: "Guidance", desc: "Wisdom to help you choose with confidence and integrity." }
-          ]
-        },
-        relationship: {
-          id: "relationship",
-          name: "Relationship / Connection",
-          desc: "A 6-card spread exploring dynamics, strengths, and mutual growth.",
-          positions: [
-            { name: "Your Energy", desc: "What you are bringing into this connection right now." },
-            { name: "Their Energy", desc: "What the other person is bringing into the dynamic." },
-            { name: "The Bond", desc: "The shared energy and current state of the connection." },
-            { name: "Strengths", desc: "What supports, uplifts, and anchors this relationship." },
-            { name: "Friction", desc: "Where tension, misunderstanding, or growth edges live." },
-            { name: "Advice", desc: "How to nurture healthy communication and balance." }
-          ]
-        },
-        week: {
-          id: "week",
-          name: "Week Ahead",
-          desc: "A 7-card forecast mapping the energy for each day of your week.",
-          positions: [
-            { name: "Monday", desc: "The tone and starting energy for the week." },
-            { name: "Tuesday", desc: "Momentum, action, and practical focus." },
-            { name: "Wednesday", desc: "Mid-week pivot, communication, or check-in." },
-            { name: "Thursday", desc: "Expansion, progress, or emerging insight." },
-            { name: "Friday", desc: "Completion, social energy, or emotional tone." },
-            { name: "Saturday", desc: "Rest, creativity, or personal exploration." },
-            { name: "Sunday", desc: "Reflection, renewal, and preparation ahead." }
-          ]
-        },
-        celtic: {
-          id: "celtic",
-          name: "Celtic Cross",
-          desc: "The timeless 10-card spread for deep, multifaceted insight.",
-          positions: [
-            { name: "1. Present", desc: "The heart of the matter and your current situation." },
-            { name: "2. Challenge", desc: "Immediate obstacle or crossing energy." },
-            { name: "3. Past", desc: "Distant past or foundational influence behind you." },
-            { name: "4. Future", desc: "Near future energy entering your path." },
-            { name: "5. Above / Conscious", desc: "Your conscious goal, aspiration, or best outcome." },
-            { name: "6. Below / Subconscious", desc: "Underlying roots, instincts, or hidden feelings." },
-            { name: "7. Advice", desc: "Recommended attitude or action to take." },
-            { name: "8. External", desc: "Influences from others and your environment." },
-            { name: "9. Hopes & Fears", desc: "What you deeply desire or worry about." },
-            { name: "10. Outcome", desc: "The culmination if current energies continue." }
-          ]
+        Pentacles: {
+          1: 'Root of Earth (Taurus / Virgo / Capricorn)',
+          2: 'Jupiter in Capricorn', 3: 'Mars in Capricorn', 4: 'Sun in Capricorn',
+          5: 'Mercury in Taurus', 6: 'Moon in Taurus', 7: 'Saturn in Taurus',
+          8: 'Sun in Virgo', 9: 'Venus in Virgo', 10: 'Mercury in Virgo',
+          11: 'Earth of Earth', 12: 'Air of Earth (Virgo)', 13: 'Water of Earth (Capricorn)', 14: 'Fire of Earth (Taurus)'
         }
       };
 
       /* ============================================================
-         3. SAFE STORAGE & STATE
+         2. FULL 78-CARD TAROT DATASET (ENRICHED METADATA)
+         ============================================================ */
+      var MAJOR_DATA = [
+        { num: 0, roman: '0', name: 'The Fool', sign: 'Uranus / Aquarius', element: 'Air',
+          numerology: '0 — Infinite potential, pure innocence, the uncarved circle before form begins.',
+          keywords: ['Beginnings', 'Leap of Faith', 'Spontaneity', 'Freedom'],
+          upright: 'The Fool invites you to step off the familiar edge with open curiosity and trust. Fresh adventures, unscripted breakthroughs, and joyful beginners’ luck surround you when you release excessive control.',
+          reversed: 'Reversed, The Fool cautions against reckless leaps, hesitation born of fear, or ignoring practical safeguards. Ground your spontaneity with a single clear check-in before jumping.' },
+        { num: 1, roman: 'I', name: 'The Magician', sign: 'Mercury / Gemini & Virgo', element: 'Air',
+          numerology: '1 — Singular willpower, focused manifestation, and turning thought into tangible reality.',
+          keywords: ['Manifestation', 'Skill', 'Focus', 'Resourcefulness'],
+          upright: 'Every tool you need is already on the table. The Magician signals crisp focus, aligned intention, and the skill to turn raw ideas into concrete outcomes through deliberate action.',
+          reversed: 'Reversed, energy scatters into hesitation, self-doubt, or clever manipulation. Reconnect with honest purpose and concentrate your effort on one clear aim.' },
+        { num: 2, roman: 'II', name: 'The High Priestess', sign: 'Moon / Cancer', element: 'Water',
+          numerology: '2 — Duality, sacred silence, receptivity, and knowing beyond surface logic.',
+          keywords: ['Intuition', 'Mystery', 'Stillness', 'Inner Knowing'],
+          upright: 'The High Priestess beckons you inward to listen beneath the noise. Dreams, subtle hunches, and quiet observation reveal truths that rushing and over-analyzing miss.',
+          reversed: 'Reversed, intuition feels muffled by distractions, secrecy, or ignoring your gut. Step back from outside chatter and restore quiet trust in your inner compass.' },
+        { num: 3, roman: 'III', name: 'The Empress', sign: 'Venus / Taurus & Libra', element: 'Earth',
+          numerology: '3 — Creative fertility, abundance, nurturing expression, and flourishing growth.',
+          keywords: ['Abundance', 'Creativity', 'Nurture', 'Sensuality'],
+          upright: 'Lush creative energy and gentle abundance surround you. The Empress encourages tending to what you love—projects, body, home, and relationships—so they thrive naturally.',
+          reversed: 'Reversed, creative stagnation, over-giving, or neglecting your own needs takes hold. Reclaim nourishment and rest before pouring more into everyone else.' },
+        { num: 4, roman: 'IV', name: 'The Emperor', sign: 'Mars / Aries', element: 'Fire',
+          numerology: '4 — Sovereign order, structural stability, boundaries, and dependable foundation.',
+          keywords: ['Structure', 'Authority', 'Stability', 'Boundaries'],
+          upright: 'The Emperor brings calm leadership, clear frameworks, and protective boundaries. Step into self-discipline and build something sturdy enough to endure.',
+          reversed: 'Reversed, authority hardens into rigidity, control struggles, or weak structure. Soften unnecessary rules while holding firm to what genuinely protects you.' },
+        { num: 5, roman: 'V', name: 'The Hierophant', sign: 'Venus / Taurus', element: 'Earth',
+          numerology: '5 — Bridging tradition and personal truth; shared lineage, study, and ritual.',
+          keywords: ['Tradition', 'Wisdom', 'Mentorship', 'Belief'],
+          upright: 'Tradition, study, and trusted mentorship offer steadying wisdom now. Shared rituals, ethics, or proven systems help anchor your next chapter.',
+          reversed: 'Reversed, you may feel called to question dogma, break outdated molds, or seek your own spiritual path outside conventional rules.' },
+        { num: 6, roman: 'VI', name: 'The Lovers', sign: 'Mercury / Gemini', element: 'Air',
+          numerology: '6 — Harmonious union, heart-aligned choice, reciprocity, and mutual reflection.',
+          keywords: ['Union', 'Choice', 'Alignment', 'Harmony'],
+          upright: 'The Lovers illuminate deep connection, authentic devotion, and values-based choices. Say yes to what aligns both heart and conscience.',
+          reversed: 'Reversed, misalignment, avoidance, or conflicting values create friction. Pause to name what you truly need before committing further.' },
+        { num: 7, roman: 'VII', name: 'The Chariot', sign: 'Moon / Cancer', element: 'Water',
+          numerology: '7 — Directed willpower, triumph through focus, and mastering opposing currents.',
+          keywords: ['Determination', 'Victory', 'Momentum', 'Control'],
+          upright: 'Harness opposing impulses and drive forward with unmistakable resolve. The Chariot rewards disciplined focus and steady momentum toward your target.',
+          reversed: 'Reversed, momentum stalls into scattered effort, frustration, or forcing the wheel. Pause to realign your direction before accelerating.' },
+        { num: 8, roman: 'VIII', name: 'Strength', sign: 'Sun / Leo', element: 'Fire',
+          numerology: '8 — Infinite courage, quiet mastery, and gentle power over raw instinct.',
+          keywords: ['Courage', 'Compassion', 'Resilience', 'Grace'],
+          upright: 'True strength is soft-spoken and steady. Meet fierce emotions or challenges with patience, warmth, and unshakeable self-trust rather than brute force.',
+          reversed: 'Reversed, self-doubt, emotional fatigue, or reacting impulsively dims your steadiness. Return to gentle breath and patient self-compassion.' },
+        { num: 9, roman: 'IX', name: 'The Hermit', sign: 'Mercury / Virgo', element: 'Earth',
+          numerology: '9 — Solitary wisdom, introspection, culmination, and lighting your own lantern.',
+          keywords: ['Solitude', 'Guidance', 'Reflection', 'Truth'],
+          upright: 'Step aside from the crowd to let your inner lantern shine. The Hermit favors thoughtful solitude, honest journaling, and listening for enduring truth.',
+          reversed: 'Reversed, healthy solitude tips into lonely isolation or avoiding connection. Reach out gently once your reflection has done its work.' },
+        { num: 10, roman: 'X', name: 'Wheel of Fortune', sign: 'Jupiter / Sagittarius', element: 'Fire',
+          numerology: '10 — Turning cycles, destiny in motion, and completion sparking a new spin.',
+          keywords: ['Cycles', 'Change', 'Destiny', 'Turning Point'],
+          upright: 'The wheel turns toward fresh momentum and timely opportunity. Stay nimble, ride the shift with optimism, and notice synchronicities opening doors.',
+          reversed: 'Reversed, unexpected delays or repeating cycles ask for patience. Focus on your steady center while the wheel completes its turn.' },
+        { num: 11, roman: 'XI', name: 'Justice', sign: 'Venus / Libra', element: 'Air',
+          numerology: '11 — Higher balance, clear accountability, and exact cause and effect.',
+          keywords: ['Truth', 'Fairness', 'Balance', 'Integrity'],
+          upright: 'Justice restores equilibrium through clarity, honesty, and fair accountability. Act with clean integrity—truthful choices now bear steady fruit.',
+          reversed: 'Reversed, bias, unfairness, or avoiding consequences clouds the scales. Look squarely at the facts and rebalance your commitments.' },
+        { num: 12, roman: 'XII', name: 'The Hanged Man', sign: 'Neptune / Pisces', element: 'Water',
+          numerology: '12 (1+2=3) — Surrender yields creative perspective and unexpected insight.',
+          keywords: ['Surrender', 'Perspective', 'Pause', 'Letting Go'],
+          upright: 'Progress comes from pausing rather than pushing. Turn the situation upside down to glimpse a liberating insight hiding in plain sight.',
+          reversed: 'Reversed, stalling, martyrdom, or resisting a needed shift keeps you stuck. Release what you cannot control and step into motion.' },
+        { num: 13, roman: 'XIII', name: 'Death', sign: 'Pluto / Scorpio', element: 'Water',
+          numerology: '13 (1+3=4) — Deep transformation clearing ground for a sturdier rebirth.',
+          keywords: ['Transformation', 'Ending', 'Rebirth', 'Release'],
+          upright: 'Death closes an exhausted chapter with decisive honesty. Shed what has outlived its purpose so fresh vitality and authentic identity can emerge.',
+          reversed: 'Reversed, clinging to the past prolongs a painful transition. Allow gentle release so renewal can finally take root.' },
+        { num: 14, roman: 'XIV', name: 'Temperance', sign: 'Jupiter / Sagittarius', element: 'Fire',
+          numerology: '14 (1+4=5) — Harmonizing change through patient alchemy and moderation.',
+          keywords: ['Balance', 'Alchemy', 'Patience', 'Healing'],
+          upright: 'Blend opposing energies with unhurried grace. Temperance promises healing, steady flow, and creative synthesis when you honor the middle path.',
+          reversed: 'Reversed, extremes, impatience, or overdoing things disrupt equilibrium. Recalibrate your pace and restore calm rhythm.' },
+        { num: 15, roman: 'XV', name: 'The Devil', sign: 'Saturn / Capricorn', element: 'Earth',
+          numerology: '15 (1+5=6) — Examining attachments, shadow desires, and chosen bondage.',
+          keywords: ['Attachment', 'Shadow', 'Desire', 'Liberation'],
+          upright: 'The Devil spotlights limiting habits, intense cravings, or self-imposed chains. Naming the attachment honestly is the first step to reclaiming your freedom.',
+          reversed: 'Reversed, breaking free from unhealthy patterns, awakening to self-agency, and stepping out of the shadow into clearer air.' },
+        { num: 16, roman: 'XVI', name: 'The Tower', sign: 'Mars / Aries', element: 'Fire',
+          numerology: '16 (1+6=7) — Sudden revelation shattering fragile illusions for true stability.',
+          keywords: ['Upheaval', 'Breakthrough', 'Truth', 'Awakening'],
+          upright: 'What stands on unstable ground gives way swiftly to truth. Though startling, The Tower clears illusion and liberates you to rebuild on solid rock.',
+          reversed: 'Reversed, internal rumblings or resisting inevitable change prolong tension. Choose conscious change before pressure builds further.' },
+        { num: 17, roman: 'XVII', name: 'The Star', sign: 'Uranus / Aquarius', element: 'Air',
+          numerology: '17 (1+7=8) — Renewed faith, serene recovery, and radiant inspiration.',
+          keywords: ['Hope', 'Renewal', 'Inspiration', 'Serenity'],
+          upright: 'After the storm, The Star pours calm healing and renewed faith over your path. Trust your guiding vision—bright alignment is returning.',
+          reversed: 'Reversed, discouragement or disconnection dims your spark. Tend to small acts of hope until optimism quietly refills.' },
+        { num: 18, roman: 'XVIII', name: 'The Moon', sign: 'Neptune / Pisces', element: 'Water',
+          numerology: '18 (1+8=9) — Dreamlike thresholds, intuition, and navigating foggy depths.',
+          keywords: ['Illusion', 'Dreams', 'Intuition', 'Uncertainty'],
+          upright: 'Shadows stretch under moonlight, blending intuition with vivid imagination. Move slowly, honor your dreams, and wait for daylight before deciding.',
+          reversed: 'Reversed, fog begins to lift, fears ease, and hidden truths come gently into focus. Clarity replaces lingering anxiety.' },
+        { num: 19, roman: 'XIX', name: 'The Sun', sign: 'Sun / Leo', element: 'Fire',
+          numerology: '19 (1+9=10→1) — Radiant vitality, unmistakable triumph, and joyful rebirth.',
+          keywords: ['Joy', 'Success', 'Vitality', 'Clarity'],
+          upright: 'The Sun radiates warmth, confidence, and crystal clarity. Step into the light with generous enthusiasm—success and genuine joy surround you.',
+          reversed: 'Reversed, clouds briefly soften your shine or perfectionism hides real progress. Celebrate the warmth that is already here.' },
+        { num: 20, roman: 'XX', name: 'Judgement', sign: 'Pluto / Scorpio', element: 'Fire',
+          numerology: '20 (2+0=2) — Awakening call, reckoning, and stepping up to a higher cycle.',
+          keywords: ['Awakening', 'Calling', 'Renewal', 'Reckoning'],
+          upright: 'A clear inner call invites you to rise, forgive the past, and step boldly into who you are becoming. Trust your deeper awakening.',
+          reversed: 'Reversed, harsh self-judgment or ignoring your calling keeps you lingering at the threshold. Offer yourself grace and listen anew.' },
+        { num: 21, roman: 'XXI', name: 'The World', sign: 'Saturn / Capricorn', element: 'Earth',
+          numerology: '21 (2+1=3) — Wholeness, completed mastery, and celebrating the full circle.',
+          keywords: ['Completion', 'Wholeness', 'Fulfillment', 'Mastery'],
+          upright: 'A meaningful cycle reaches joyful fulfillment. Honor your growth, integrate the wisdom earned, and pause to savor wholeness before beginning again.',
+          reversed: 'Reversed, a few loose ends delay closure. Tie up the final detail so you can step cleanly into your next chapter.' }
+      ];
+
+      var MINOR_SPECS = {
+        Wands: {
+          prefix: 'w',
+          names: ['', 'Ace', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine', 'Ten', 'Page', 'Knight', 'Queen', 'King'],
+          up: [
+            '',
+            'A blazing spark of inspiration, fresh venture, or courageous creative impulse demands your enthusiastic yes.',
+            'Bold planning and future vision: weigh your options and prepare to expand beyond familiar walls.',
+            'Early momentum pays off as horizons widen. Look outward with confidence toward growing opportunities.',
+            'Joyful stability, celebration, and harmonious foundations welcome you to pause and enjoy shared warmth.',
+            'Creative friction or lively competition stirs the pot. Channel restless energy into constructive play.',
+            'Visible victory, recognition, and proud progress lift your spirits. Accept acclaim gracefully.',
+            'Stand your ground with conviction. Others may test your position, yet you hold the higher vantage.',
+            'Rapid motion, swift messages, and exhilarating alignment sweep your plans forward.',
+            'Resilience through fatigue: guard your boundaries and trust the stamina you have already built.',
+            'Heavy responsibilities pile high. Delegate what is not yours so burden does not dim your passion.',
+            'Curiosity sparks fresh creative news, playful exploration, and eager beginner enthusiasm.',
+            'Fearless, passionate action charges ahead—just steer your fire with clear intention.',
+            'Magnetism, warmth, and fearless creative confidence inspire everyone in your orbit.',
+            'Visionary leadership unites bold ambition with mature, steady mastery.'
+          ],
+          rev: [
+            '',
+            'Creative blocks, hesitation, or false starts slow the spark. Rest and wait for genuine passion.',
+            'Indecision or playing it too safe keeps horizons narrow. Commit to one bold step.',
+            'Delays or frustration slow expansion. Refine your strategy before pushing wider.',
+            'Inner harmony needs tending before outer celebration feels settled.',
+            'Avoidance of conflict or lingering tension keeps energy knotted. Name the issue clearly.',
+            'Delayed recognition or private triumph asks you to validate your own progress first.',
+            'Exhaustion or defensiveness creeps in. Choose which battles actually deserve your energy.',
+            'Plans slow down, messages stall, or hasty impulses need a calmer pace.',
+            'Burnout or rigid paranoia drains stamina. Lower your guard and take genuine rest.',
+            'Time to lay down overwhelming weight and simplify your commitments.',
+            'Scattered ideas, creative restlessness, or impatient gossip distract from follow-through.',
+            'Impulsive rush, frustration, or recklessness burns fuel quickly—pause to aim.',
+            'Self-doubt, jealousy, or dimmed confidence hides your natural radiance.',
+            'Impatience, controlling leadership, or acting hastily weakens your long-term vision.'
+          ],
+          kw: [
+            [],
+            ['Spark', 'Initiative', 'Passion'], ['Planning', 'Vision', 'Choice'], ['Expansion', 'Progress', 'Foresight'],
+            ['Celebration', 'Harmony', 'Home'], ['Conflict', 'Competition', 'Friction'], ['Victory', 'Recognition', 'Pride'],
+            ['Defense', 'Perseverance', 'Courage'], ['Speed', 'Momentum', 'News'], ['Resilience', 'Boundaries', 'Grit'],
+            ['Burden', 'Overload', 'Duty'], ['Exploration', 'News', 'Curiosity'], ['Action', 'Drive', 'Adventure'],
+            ['Warmth', 'Confidence', 'Magnetism'], ['Leadership', 'Vision', 'Mastery']
+          ]
+        },
+        Cups: {
+          prefix: 'c',
+          names: ['', 'Ace', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine', 'Ten', 'Page', 'Knight', 'Queen', 'King'],
+          up: [
+            '',
+            'An overflowing vessel of love, emotional renewal, intuition, and heartfelt creative inspiration opens.',
+            'Mutual attraction, sincere partnership, and balanced emotional exchange create genuine harmony.',
+            'Friendship, joyful celebration, and supportive community lift your heart.',
+            'Quiet contemplation or emotional apathy invites you to look past missed cups toward fresh offerings.',
+            'Grief and disappointment honor real loss—yet two full cups still stand quietly behind you.',
+            'Sweet nostalgia, kindness, and comforting memories soften the present moment.',
+            'Vivid daydreams and tempting illusions swirl. Ground your desires in what holds real substance.',
+            'Walking away from what no longer fulfills you to seek deeper emotional truth.',
+            'Emotional satisfaction, gratitude, and heartfelt wishes coming cleanly into reach.',
+            'Lasting joy, loving harmony, and deep emotional fulfillment surround home and heart.',
+            'Gentle emotional news, creative sensitivity, and tender curiosity open new doors.',
+            'Romantic idealism, poetic gestures, and following the heart’s quiet current.',
+            'Deep empathy, calm emotional wisdom, and luminous intuitive presence.',
+            'Steady emotional maturity, compassionate authority, and calm grace under pressure.'
+          ],
+          rev: [
+            '',
+            'Blocked feelings, guardedness, or holding back tenderness keeps love from flowing freely.',
+            'Miscommunication, imbalance, or tension calls for honest heart-to-heart listening.',
+            'Social overwhelm or drifting apart signals a need for quieter, truer connection.',
+            'Reawakening interest, lifting apathy, and finally noticing the gifts nearby.',
+            'Acceptance arrives, gently turning grief into healing and renewed hope.',
+            'Living in the past or rose-colored longing keeps you from meeting today.',
+            'Clarity cuts through fantasy—time to choose one grounded path forward.',
+            'Hesitating to leave a drained situation or fearing what waits beyond.',
+            'Surface pleasure lacks depth. Reconnect with what genuinely nourishes your spirit.',
+            'Misaligned expectations at home invite honest warmth and realistic care.',
+            'Moodiness, daydreaming, or fragile sensitivity needs gentle grounding.',
+            'Over-idealizing, escapism, or shifting moods blur romantic clarity.',
+            'Emotional burnout or absorbing others’ feelings—restore loving boundaries.',
+            'Suppressed emotions or mood swings ask for grounded self-compassion.'
+          ],
+          kw: [
+            [],
+            ['New Love', 'Intuition', 'Overflow'], ['Partnership', 'Bond', 'Harmony'], ['Celebration', 'Friendship', 'Joy'],
+            ['Apathy', 'Pause', 'Offer'], ['Loss', 'Grief', 'Acceptance'], ['Nostalgia', 'Kindness', 'Memory'],
+            ['Illusion', 'Choices', 'Fantasy'], ['Departure', 'Seeking', 'Truth'], ['Wish', 'Contentment', 'Gratitude'],
+            ['Fulfillment', 'Harmony', 'Family'], ['Sensitivity', 'Message', 'Wonder'], ['Romance', 'Idealism', 'Flow'],
+            ['Empathy', 'Intuition', 'Care'], ['Composure', 'Wisdom', 'Heart']
+          ]
+        },
+        Swords: {
+          prefix: 's',
+          names: ['', 'Ace', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine', 'Ten', 'Page', 'Knight', 'Queen', 'King'],
+          up: [
+            '',
+            'A razor-sharp breakthrough brings crystal clarity, honest truth, and decisive mental focus.',
+            'A quiet truce or stalemate asks you to remove the blindfold and make a conscious choice.',
+            'Heartache and sharp honesty clear painful illusions so genuine healing can begin.',
+            'Essential rest, stillness, and mental recovery restore clarity after prolonged strain.',
+            'Hollow victory or friction reminds you to protect peace rather than win every argument.',
+            'Moving quietly across calmer waters toward healing, relief, and clearer perspective.',
+            'Clever strategy, discretion, or spotting where honesty is being sidestepped.',
+            'Self-limiting thoughts feel like traps—yet the bindings are looser than they appear.',
+            'Midnight worry and looping thoughts magnify fear. Breathe into daylight truth.',
+            'A painful ending hits bottom—meaning the only way left is dawn and gentle renewal.',
+            'Sharp curiosity, quick wit, and vigilant observation gather essential facts.',
+            'Swift, decisive intellect charges forward—temper haste with empathy.',
+            'Clear boundaries, incisive truth, and compassionate honesty cut straight through fog.',
+            'Calm logic, ethical authority, and impartial wisdom guide fair judgment.'
+          ],
+          rev: [
+            '',
+            'Mental fog, mixed signals, or harsh words obscure clean truth. Pause before deciding.',
+            'Stalemate breaks as suppressed feelings push toward an overdue decision.',
+            'Releasing old sorrow, forgiving deeply, and allowing tenderness to return.',
+            'Restlessness or burnout warns you have skipped essential recovery.',
+            'Reconciliation, letting go of resentment, or stepping away from fruitless debate.',
+            'Carrying unresolved baggage slows forward travel. Set down what weighs you.',
+            'Coming clean, self-deception dissolving, or rethinking an unsustainable shortcut.',
+            'Reclaiming personal agency and untangling limiting mental stories.',
+            'Heavy anxiety eases as you share fears aloud and reclaim calm perspective.',
+            'Recovery, survival, and slow rising after a difficult chapter.',
+            'Restless chatter, bluntness, or over-analyzing creates unnecessary friction.',
+            'Impulsive sharpness or rushing ahead without reading the room.',
+            'Coldness or harsh self-criticism softens into balanced empathy.',
+            'Misused logic or rigid detachment asks for warmer listening.'
+          ],
+          kw: [
+            [],
+            ['Clarity', 'Truth', 'Breakthrough'], ['Stalemate', 'Balance', 'Decision'], ['Heartbreak', 'Sorrow', 'Honesty'],
+            ['Rest', 'Recovery', 'Stillness'], ['Friction', 'Ego', 'Tension'], ['Transition', 'Relief', 'Journey'],
+            ['Strategy', 'Discretion', 'Deception'], ['Restriction', 'Mindset', 'Trap'], ['Anxiety', 'Worry', 'Night'],
+            ['Ending', 'Rock Bottom', 'Dawn'], ['Curiosity', 'Truth', 'Vigilance'], ['Speed', 'Logic', 'Drive'],
+            ['Clarity', 'Boundaries', 'Wit'], ['Authority', 'Reason', 'Justice']
+          ]
+        },
+        Pentacles: {
+          prefix: 'p',
+          names: ['', 'Ace', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine', 'Ten', 'Page', 'Knight', 'Queen', 'King'],
+          up: [
+            '',
+            'A fertile seed of material prosperity, grounded opportunity, and lasting security takes root.',
+            'Agile juggling of time, energy, and resources keeps life flowing in balanced rhythm.',
+            'Dedicated teamwork, skilled craft, and shared standards build something admirable.',
+            'Prudent saving and solid security protect you—watch that caution does not turn closed.',
+            'Temporary scarcity or feeling left outside invites reaching out to warmth and help nearby.',
+            'Balanced generosity, fair exchange, and mutual support restore abundance.',
+            'Patient evaluation: pause to assess your harvest and refine long-term investments.',
+            'Focused mastery, daily practice, and proud craftsmanship steadily elevate your work.',
+            'Earned independence, serene abundance, and enjoying the garden you cultivated.',
+            'Enduring wealth, family legacy, and grounded security built to last.',
+            'Studious ambition, practical news, and eager dedication to tangible skill-building.',
+            'Steady, dependable progress honors patience and methodical follow-through.',
+            'Grounded warmth, practical nurturing, and flourishing abundance create sanctuary.',
+            'Seasoned prosperity, generous stewardship, and rock-solid material mastery.'
+          ],
+          rev: [
+            '',
+            'Missed timing, hesitation, or financial wobble asks for patient groundwork.',
+            'Over-extended juggling strains focus—drop one non-essential plate.',
+            'Friction in collaboration or uneven standards slows real progress.',
+            'Tight gripping or fear-based hoarding blocks healthy circulation.',
+            'Turning the corner toward recovery, support, and renewed security.',
+            'Uneven exchange, strings attached, or giving beyond your capacity.',
+            'Impatience with slow growth or reassessing where effort truly pays off.',
+            'Perfectionism, tedium, or scattered focus dulls craftsmanship.',
+            'Financial worry or working endlessly without enjoying your own harvest.',
+            'Re-examining legacy, family expectations, or material stability.',
+            'Procrastination, lack of focus, or daydreaming without grounded steps.',
+            'Stuck in routine, stubbornness, or slow-moving stagnation.',
+            'Neglecting self-care or leaning too hard into over-control.',
+            'Material fixation or rigid resistance to sharing responsibility.'
+          ],
+          kw: [
+            [],
+            ['Opportunity', 'Prosperity', 'Seed'], ['Balance', 'Juggling', 'Flow'], ['Craft', 'Teamwork', 'Skill'],
+            ['Security', 'Saving', 'Control'], ['Scarcity', 'Support', 'Cold'], ['Generosity', 'Exchange', 'Charity'],
+            ['Patience', 'Harvest', 'Pause'], ['Mastery', 'Practice', 'Focus'], ['Abundance', 'Independence', 'Grace'],
+            ['Legacy', 'Wealth', 'Roots'], ['Study', 'Ambition', 'News'], ['Diligence', 'Routine', 'Steady'],
+            ['Nurture', 'Prosperity', 'Warmth'], ['Stewardship', 'Success', 'Stability']
+          ]
+        }
+      };
+
+      var CARDS = [];
+
+      MAJOR_DATA.forEach(function (m) {
+        var idxStr = String(m.num).padStart(2, '0');
+        CARDS.push({
+          id: 'm' + idxStr,
+          image: 'Cards/m' + idxStr + '.jpg',
+          arcana: 'Major',
+          suit: 'Major',
+          rank: m.num,
+          roman: m.roman,
+          name: m.name,
+          sign: m.sign,
+          element: m.element,
+          numerology: m.numerology,
+          suitInfo: SUIT_META.Major.suitInfo,
+          isCourt: false,
+          keywords: m.keywords,
+          upright: m.upright,
+          reversed: m.reversed
+        });
+      });
+
+      ['Wands', 'Cups', 'Swords', 'Pentacles'].forEach(function (suitName) {
+        var spec = MINOR_SPECS[suitName];
+        for (var r = 1; r <= 14; r++) {
+          var numStr = String(r).padStart(2, '0');
+          CARDS.push({
+            id: spec.prefix + numStr,
+            image: 'Cards/' + spec.prefix + numStr + '.jpg',
+            arcana: 'Minor',
+            suit: suitName,
+            rank: r,
+            roman: r <= 10 ? String(r) : spec.names[r].slice(0, 1),
+            name: spec.names[r] + ' of ' + suitName,
+            sign: DECAN_SIGNS[suitName][r],
+            element: SUIT_META[suitName].element,
+            numerology: RANK_NUMEROLOGY[r],
+            suitInfo: SUIT_META[suitName].suitInfo,
+            isCourt: r >= 11,
+            keywords: spec.kw[r],
+            upright: spec.up[r],
+            reversed: spec.rev[r]
+          });
+        }
+      });
+
+      /* ============================================================
+         3. ALL 15 TAROT SPREADS (9 CLASSIC + 6 NEW CREATIVE)
+         ============================================================ */
+      var SPREADS = {
+        daily: {
+          id: 'daily', name: 'Card of the Day', gridClass: 'grid-1',
+          desc: 'One focused card to illuminate today’s theme and invitation.',
+          positions: [{ name: 'Daily Guidance', desc: 'The core energy, lesson, or opportunity guiding your day.' }]
+        },
+        ppf: {
+          id: 'ppf', name: 'Past / Present / Future', gridClass: 'grid-3',
+          desc: 'Classic three-card timeline tracing momentum across your path.',
+          positions: [
+            { name: 'Past', desc: 'What shaped your current situation.' },
+            { name: 'Present', desc: 'The energy and focus alive right now.' },
+            { name: 'Future', desc: 'Where the current trajectory is leading.' }
+          ]
+        },
+        mbs: {
+          id: 'mbs', name: 'Mind / Body / Spirit', gridClass: 'grid-3',
+          desc: 'Holistic check-in across thought, physical vitality, and soul.',
+          positions: [
+            { name: 'Mind', desc: 'Your mental focus, beliefs, or chatter.' },
+            { name: 'Body', desc: 'Physical energy, rest, and grounded needs.' },
+            { name: 'Spirit', desc: 'Deeper intuition, meaning, and alignment.' }
+          ]
+        },
+        shadow: {
+          id: 'shadow', name: 'Shadow Check-In', gridClass: 'grid-3',
+          desc: 'Gentle mirror to surface hidden tension and invite integration.',
+          positions: [
+            { name: 'Trigger', desc: 'What is stirring strong emotion beneath the surface.' },
+            { name: 'Hidden Lesson', desc: 'The unmet need or wisdom asking to be seen.' },
+            { name: 'Integration', desc: 'A kind, grounded step forward.' }
+          ]
+        },
+        creative: {
+          id: 'creative', name: 'Project / Creative Spark', gridClass: 'grid-3',
+          desc: 'Fuel inspiration, navigate blocks, and shape your next creation.',
+          positions: [
+            { name: 'Spark', desc: 'The core impulse breathing life into your idea.' },
+            { name: 'Friction', desc: 'What slows momentum or needs rethinking.' },
+            { name: 'Breakthrough', desc: 'How to unlock your next creative leap.' }
+          ]
+        },
+        decision: {
+          id: 'decision', name: 'Decision / Crossroads', gridClass: 'grid-3',
+          desc: 'Weigh two distinct options side-by-side with clarity.',
+          positions: [
+            { name: 'Path A', desc: 'The energy and outcome of choosing Option A.' },
+            { name: 'Path B', desc: 'The energy and outcome of choosing Option B.' },
+            { name: 'Core Truth', desc: 'The guiding wisdom beneath both choices.' }
+          ]
+        },
+        pastlife: {
+          id: 'pastlife', name: 'Past Life / Echo', gridClass: 'grid-4',
+          isNew: true,
+          desc: 'Explore enduring soul impressions and gifts carried forward.',
+          positions: [
+            { name: 'Soul Impression', desc: 'The archetypal memory or atmosphere echoing now.' },
+            { name: 'Unfinished Lesson', desc: 'A recurring theme seeking gentle completion.' },
+            { name: 'Carried Gift', desc: 'Natural wisdom or strength brought into this life.' },
+            { name: 'Present Echo', desc: 'How these echoes influence your current path.' }
+          ]
+        },
+        dream: {
+          id: 'dream', name: 'Dream Decoder', gridClass: 'grid-4',
+          isNew: true,
+          desc: 'Translate vivid dreams, symbols, and nocturnal feelings.',
+          positions: [
+            { name: 'Core Symbol', desc: 'The central image or theme anchoring the dream.' },
+            { name: 'Subconscious Feeling', desc: 'The emotional current resting beneath the imagery.' },
+            { name: 'Hidden Message', desc: 'What your deeper mind is trying to show you.' },
+            { name: 'Waking Action', desc: 'One grounded way to honor this insight today.' }
+          ]
+        },
+        selfcare: {
+          id: 'selfcare', name: 'Self-Care / Recharge', gridClass: 'grid-4',
+          isNew: true,
+          desc: 'Restore depleted energy and reclaim gentle permission to rest.',
+          positions: [
+            { name: 'What Drains You', desc: 'Where energy is quietly leaking away.' },
+            { name: 'What Grounds You', desc: 'What brings steadiness back to your body.' },
+            { name: 'What Nourishes You', desc: 'What refills your heart and creative well.' },
+            { name: 'Permission to Rest', desc: 'The release or comfort you deserve right now.' }
+          ]
+        },
+        relationship: {
+          id: 'relationship', name: 'Relationship / Connection', gridClass: 'grid-5',
+          desc: 'Illuminate the shared dynamic between two people.',
+          positions: [
+            { name: 'You', desc: 'Your energy and posture in the connection.' },
+            { name: 'Them', desc: 'Their energy and perspective.' },
+            { name: 'Shared Bond', desc: 'What draws you together.' },
+            { name: 'Friction', desc: 'What needs care or honest conversation.' },
+            { name: 'Next Step', desc: 'Where the connection wants to grow.' }
+          ]
+        },
+        career: {
+          id: 'career', name: 'Career / Calling', gridClass: 'grid-5',
+          isNew: true,
+          desc: 'Map strengths, blocks, and upcoming milestones in your vocation.',
+          positions: [
+            { name: 'Current Path', desc: 'Where your work or calling stands today.' },
+            { name: 'Natural Strength', desc: 'The talent working effortlessly in your favor.' },
+            { name: 'Obstacle', desc: 'The main bottleneck or hesitation to address.' },
+            { name: 'Hidden Opportunity', desc: 'An opening or ally you may have overlooked.' },
+            { name: 'Next Milestone', desc: 'The tangible step leading you forward.' }
+          ]
+        },
+        fullmoon: {
+          id: 'fullmoon', name: 'Full Moon / Release', gridClass: 'grid-5',
+          isNew: true,
+          desc: 'Celebrate what peaks under moonlight and release what weighs heavy.',
+          positions: [
+            { name: 'What Peaks Now', desc: 'What is reaching illumination or fruition.' },
+            { name: 'What to Release', desc: 'What is ready to be let go cleanly.' },
+            { name: 'Lesson Learned', desc: 'The wisdom earned from this lunar cycle.' },
+            { name: 'Lingering Attachment', desc: 'What gently asks for extra forgiveness.' },
+            { name: 'Space Created', desc: 'The fresh energy waiting once you let go.' }
+          ]
+        },
+        week: {
+          id: 'week', name: 'Week Ahead (7)', gridClass: 'grid-7',
+          desc: 'A crisp day-by-day glimpse across the next seven days.',
+          positions: [
+            { name: 'Day 1', desc: 'Tone and focus for Day 1.' },
+            { name: 'Day 2', desc: 'Momentum for Day 2.' },
+            { name: 'Day 3', desc: 'Energy of Day 3.' },
+            { name: 'Day 4', desc: 'Mid-week pivot on Day 4.' },
+            { name: 'Day 5', desc: 'Focus for Day 5.' },
+            { name: 'Day 6', desc: 'Energy of Day 6.' },
+            { name: 'Day 7', desc: 'Integration on Day 7.' }
+          ]
+        },
+        celtic: {
+          id: 'celtic', name: 'Celtic Cross (10)', gridClass: 'grid-10',
+          desc: 'The iconic ten-card deep dive into a pivotal situation.',
+          positions: [
+            { name: '1. Present', desc: 'The heart of the matter.' },
+            { name: '2. Challenge', desc: 'What crosses or complicates the present.' },
+            { name: '3. Foundation', desc: 'Root influences beneath the surface.' },
+            { name: '4. Past', desc: 'Recent energy passing away.' },
+            { name: '5. Crown', desc: 'Highest goal, hope, or conscious focus.' },
+            { name: '6. Near Future', desc: 'What arrives next.' },
+            { name: '7. Self', desc: 'Your attitude and stance.' },
+            { name: '8. Environment', desc: 'Outside influences and people.' },
+            { name: '9. Hopes / Fears', desc: 'Inner desires or anxieties.' },
+            { name: '10. Outcome', desc: 'The culminating direction.' }
+          ]
+        },
+        yearwheel: {
+          id: 'yearwheel', name: 'Year Ahead Wheel (12)', gridClass: 'grid-12',
+          isNew: true,
+          desc: 'Map the unfolding rhythm of all twelve months ahead.',
+          positions: (function () {
+            var arr = [];
+            for (var m = 1; m <= 12; m++) {
+              arr.push({ name: 'Month ' + m, desc: 'Key theme, lesson, and invitation for Month ' + m + '.' });
+            }
+            return arr;
+          })()
+        }
+      };
+
+      /* ============================================================
+         4. STORAGE & STATE
          ============================================================ */
       var STORAGE_KEYS = {
-        journal: "astral_tarot_journal_v2",
-        notes: "astral_tarot_card_notes_v2",
-        daily: "astral_tarot_daily_v2",
-        reversals: "astral_tarot_reversals_v2"
+        journal: 'astral_tarot_journal_v2',
+        notes: 'astral_tarot_notes_v2',
+        daily: 'astral_tarot_daily_v2',
+        reversals: 'astral_tarot_reversals_v2'
       };
 
       function safeReadJSON(key, fallback) {
         try {
           var raw = window.localStorage.getItem(key);
           if (!raw) return fallback;
-          return JSON.parse(raw);
-        } catch (e) {
-          return fallback;
-        }
+          var parsed = JSON.parse(raw);
+          return parsed == null ? fallback : parsed;
+        } catch (e) { return fallback; }
       }
 
       function safeWriteJSON(key, value) {
-        try {
-          window.localStorage.setItem(key, JSON.stringify(value));
-        } catch (e) {
-          // Ignore storage quota or private-mode errors
-        }
+        try { window.localStorage.setItem(key, JSON.stringify(value)); } catch (e) {}
       }
 
       function getTodayKey() {
         var d = new Date();
-        return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+        return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
       }
 
       function loadDailyReading() {
-        var parsed = safeReadJSON(STORAGE_KEYS.daily, null);
-        if (parsed && parsed.date === getTodayKey() && Array.isArray(parsed.cards) && parsed.cards.length === 1) {
-          return parsed;
-        }
+        var saved = safeReadJSON(STORAGE_KEYS.daily, null);
+        if (saved && saved.date === getTodayKey() && saved.card) return saved;
         return null;
       }
 
       var state = {
-        activeTab: "daily",
+        activeTab: 'daily',
         reversalsEnabled: safeReadJSON(STORAGE_KEYS.reversals, true) !== false,
         dailyReading: loadDailyReading(),
         activeSpreadId: null,
         deckOrder: [],
-        pickedSlots: [],
+        pickedCards: [], // array of { id, reversed }
         pickedDeckIndices: {},
-        libraryQuery: "",
-        libraryFilter: "All",
+        libraryQuery: '',
+        libraryFilter: 'All',
         pendingSaveReading: null,
-        expandedJournalId: null,
-        modalCard: { cardId: null, reversed: false, posName: "", posDesc: "" }
+        expandedJournalId: null
       };
 
       function getCardById(id) {
-        var num = Number(id);
-        for (var i = 0; i < TAROT_CARDS.length; i++) {
-          if (TAROT_CARDS[i].id === num) return TAROT_CARDS[i];
+        for (var i = 0; i < CARDS.length; i++) {
+          if (CARDS[i].id === id) return CARDS[i];
         }
-        return TAROT_CARDS[0];
+        return CARDS[0];
       }
 
       function shuffleArray(arr) {
         var copy = arr.slice();
         for (var i = copy.length - 1; i > 0; i--) {
           var j = Math.floor(Math.random() * (i + 1));
-          var tmp = copy[i];
-          copy[i] = copy[j];
-          copy[j] = tmp;
+          var t = copy[i]; copy[i] = copy[j]; copy[j] = t;
         }
         return copy;
       }
 
       function escapeHtml(str) {
-        return String(str == null ? "" : str)
-          .replace(/&/g, "&amp;")
-          .replace(/</g, "&lt;")
-          .replace(/>/g, "&gt;")
-          .replace(/"/g, "&quot;")
-          .replace(/'/g, "&#39;");
+        return String(str == null ? '' : str)
+          .replace(/&/g, '&amp;').replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
       }
 
       var toastTimer = null;
       function showToast(msg) {
-        var el = document.getElementById("toast");
+        var el = document.getElementById('toast');
         if (!el) return;
         el.textContent = msg;
-        el.classList.add("show");
+        el.classList.add('show');
         if (toastTimer) clearTimeout(toastTimer);
-        toastTimer = setTimeout(function () {
-          el.classList.remove("show");
-        }, 2000);
+        toastTimer = setTimeout(function () { el.classList.remove('show'); }, 2000);
       }
 
       /* ============================================================
-         4. INLINE SVG CARD BACKS & EMBLEMS
+         5. NOTABLE PATTERNS ENGINE (analyzeSpreadPatterns)
+         ============================================================ */
+      function analyzeSpreadPatterns(drawnCards) {
+        if (!Array.isArray(drawnCards) || drawnCards.length < 3) return [];
+        var total = drawnCards.length;
+        var patterns = [];
+
+        var majorCount = 0;
+        var courtCount = 0;
+        var reversedCount = 0;
+        var suitCounts = { Wands: 0, Cups: 0, Swords: 0, Pentacles: 0 };
+        var elemCounts = { Fire: 0, Water: 0, Air: 0, Earth: 0 };
+        var rankCounts = {};
+
+        for (var i = 0; i < total; i++) {
+          var item = drawnCards[i];
+          var card = getCardById(item.id);
+          if (card.arcana === 'Major') majorCount++;
+          if (card.isCourt) courtCount++;
+          if (item.reversed) reversedCount++;
+          if (suitCounts[card.suit] != null) suitCounts[card.suit]++;
+          if (elemCounts[card.element] != null) elemCounts[card.element]++;
+          if (card.arcana === 'Minor' && card.rank >= 1 && card.rank <= 10) {
+            rankCounts[card.rank] = (rankCounts[card.rank] || 0) + 1;
+          }
+        }
+
+        // 1. Major Arcana Weight
+        if (majorCount >= Math.ceil(total * 0.5)) {
+          patterns.push({
+            tag: majorCount + ' / ' + total + ' Majors',
+            title: 'Major Turning Point / Karmic Weight',
+            desc: 'Half or more of your spread consists of Major Arcana, signaling profound life lessons, archetypal shifts, and events reaching far beyond everyday routine.'
+          });
+        } else if (majorCount === 0 && total >= 4) {
+          patterns.push({
+            tag: '0 Majors',
+            title: 'Everyday / Practical Agency',
+            desc: 'With no Major Arcana present, this reading rests squarely in the Minor Arcana—emphasizing daily choices, personal agency, and situations you can actively shape.'
+          });
+        }
+
+        // 2. Dominant Suit
+        var suitOrder = ['Wands', 'Cups', 'Swords', 'Pentacles'];
+        for (var s = 0; s < suitOrder.length; s++) {
+          var sk = suitOrder[s];
+          if (suitCounts[sk] >= 3 || suitCounts[sk] >= total * 0.5) {
+            patterns.push({
+              tag: suitCounts[sk] + ' ' + sk,
+              title: 'Dominant Suit: ' + sk + ' (' + SUIT_META[sk].element + ')',
+              desc: SUIT_META[sk].suitInfo
+            });
+          }
+        }
+
+        // 3. Absent Element in 5+ card spreads
+        if (total >= 5) {
+          var absentElems = [];
+          ['Fire', 'Water', 'Air', 'Earth'].forEach(function (el) {
+            if (elemCounts[el] === 0) absentElems.push(el);
+          });
+          if (absentElems.length > 0) {
+            patterns.push({
+              tag: 'Absent: ' + absentElems.join(', '),
+              title: 'Missing Elemental Voice',
+              desc: 'This spread contains no ' + absentElems.join(' or ') + ' cards—pointing to energy that may be quiet, overlooked, or consciously worth inviting into the situation.'
+            });
+          }
+        }
+
+        // 4. Repeating Numbers / Ranks (Minors 1–10)
+        var ranks = Object.keys(rankCounts);
+        for (var r = 0; r < ranks.length; r++) {
+          var rk = Number(ranks[r]);
+          if (rankCounts[rk] >= 2) {
+            patterns.push({
+              tag: rankCounts[rk] + '× Rank ' + rk,
+              title: 'Repeating Number: ' + (rk === 1 ? 'Aces (1)' : rk + 's'),
+              desc: REPEAT_NUMBER_MEANINGS[rk] || 'Shared numerical vibration amplifying this stage of growth.'
+            });
+          }
+        }
+
+        // 5. Court Card Cluster
+        if (courtCount >= 2) {
+          patterns.push({
+            tag: courtCount + ' Court Cards',
+            title: 'Court Card Cluster',
+            desc: 'Multiple Pages, Knights, Queens, or Kings point to strong focus on people, social dynamics, mentorship, or different facets of your own emerging maturity.'
+          });
+        }
+
+        // 6. Reversal Balance (when reversals enabled)
+        if (state.reversalsEnabled) {
+          if (reversedCount >= Math.ceil(total * 0.6)) {
+            patterns.push({
+              tag: reversedCount + ' / ' + total + ' Reversed',
+              title: 'Inward / Blocked Flow',
+              desc: 'Most cards appeared reversed, highlighting internalized processing, delays, shadow work, or energy asking to be redirected gently from within.'
+            });
+          } else if (reversedCount === 0 && total >= 4) {
+            patterns.push({
+              tag: 'All Upright',
+              title: 'Outward / Direct Flow',
+              desc: 'Every card landed upright—suggesting direct momentum, visible movement, and clear alignment without heavy hidden resistance.'
+            });
+          }
+        }
+
+        return patterns;
+      }
+
+      function renderPatternsPanelHTML(drawnCards) {
+        if (!Array.isArray(drawnCards) || drawnCards.length < 3) return '';
+        var patterns = analyzeSpreadPatterns(drawnCards);
+        var inner = '';
+
+        if (patterns.length === 0) {
+          inner =
+            '<div class="pattern-item">' +
+              '<div class="pattern-title"><span>Balanced / Mixed Spread</span><span class="badge neutral">Harmonious</span></div>' +
+              '<p class="pattern-desc">Elements, suits, and ranks are evenly distributed across this reading with no single force dominating.</p>' +
+            '</div>';
+        } else {
+          inner = patterns.map(function (p) {
+            return (
+              '<div class="pattern-item">' +
+                '<div class="pattern-title">' +
+                  '<span>' + escapeHtml(p.title) + '</span>' +
+                  '<span class="badge">' + escapeHtml(p.tag) + '</span>' +
+                '</div>' +
+                '<p class="pattern-desc">' + escapeHtml(p.desc) + '</p>' +
+              '</div>'
+            );
+          }).join('');
+        }
+
+        return (
+          '<div class="patterns-panel stack-sm">' +
+            '<div class="eyebrow">&#10022; Notable Patterns</div>' +
+            inner +
+          '</div>'
+        );
+      }
+
+      /* ============================================================
+         6. CARD VISUALS (Cards/ IMAGE + COSMIC CSS FALLBACK)
          ============================================================ */
       function getCardBackSVG(compact) {
-        var innerBorder = compact
-          ? ""
-          : '<rect x="11" y="11" width="98" height="178" rx="4" fill="none" stroke="#d4af37" stroke-width="0.6" stroke-dasharray="3 2" opacity="0.55"/>';
+        var inner = compact
+          ? ''
+          : '<rect x="10" y="10" width="100" height="176" rx="4" fill="none" stroke="#d4af37" stroke-width="0.6" stroke-dasharray="3 2" opacity="0.55"/>';
         return (
-          '<svg viewBox="0 0 120 200" width="100%" height="100%" preserveAspectRatio="xMidYMid slice" style="display:block;background:linear-gradient(145deg,#171b38,#0f1226,#1b1433);">' +
-          '<rect x="6" y="6" width="108" height="188" rx="6" fill="none" stroke="#d4af37" stroke-width="1.3" opacity="0.85"/>' +
-          innerBorder +
-          '<circle cx="60" cy="100" r="30" fill="none" stroke="#d4af37" stroke-width="0.8" opacity="0.6"/>' +
-          '<circle cx="60" cy="100" r="22" fill="none" stroke="#d4af37" stroke-width="0.6" opacity="0.45"/>' +
-          '<path d="M60 66 L64 91 L88 100 L64 109 L60 134 L56 109 L32 100 L56 91 Z" fill="none" stroke="#e2c25f" stroke-width="1.1"/>' +
-          '<circle cx="60" cy="100" r="4" fill="#d4af37"/>' +
-          '<path d="M52 38 A10 10 0 1 0 68 38 A8 8 0 1 1 52 38 Z" fill="#d4af37" opacity="0.78"/>' +
-          '<path d="M68 162 A10 10 0 1 0 52 162 A8 8 0 1 1 68 162 Z" fill="#d4af37" opacity="0.78"/>' +
-          '<circle cx="26" cy="30" r="1.4" fill="#f3dc8a" opacity="0.75"/>' +
-          '<circle cx="94" cy="30" r="1.4" fill="#f3dc8a" opacity="0.75"/>' +
-          '<circle cx="26" cy="170" r="1.4" fill="#f3dc8a" opacity="0.75"/>' +
-          '<circle cx="94" cy="170" r="1.4" fill="#f3dc8a" opacity="0.75"/>' +
+          '<svg viewBox="0 0 120 196" width="100%" height="100%" preserveAspectRatio="xMidYMid slice" style="display:block;background:linear-gradient(145deg,#171b38,#0f1226,#1b1433);">' +
+          '<rect x="5" y="5" width="110" height="186" rx="6" fill="none" stroke="#d4af37" stroke-width="1.3" opacity="0.85"/>' +
+          inner +
+          '<circle cx="60" cy="98" r="28" fill="none" stroke="#d4af37" stroke-width="0.8" opacity="0.6"/>' +
+          '<path d="M60 66 L64 89 L86 98 L64 107 L60 130 L56 107 L34 98 L56 89 Z" fill="none" stroke="#e2c25f" stroke-width="1.1"/>' +
+          '<circle cx="60" cy="98" r="3.5" fill="#d4af37"/>' +
           '</svg>'
         );
       }
 
-      function getSuitSVG(suit, size) {
-        var s = size || 28;
-        if (suit === "Wands") {
-          return '<svg class="suit-wands" width="' + s + '" height="' + s + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 22V4"/><path d="M8 8l4-4 4 4"/><path d="M9 13l-2-1"/><path d="M15 11l2-1"/><path d="M9 17l-2-1"/></svg>';
-        }
-        if (suit === "Cups") {
-          return '<svg class="suit-cups" width="' + s + '" height="' + s + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M6 4h12v4a6 6 0 0 1-12 0V4z"/><path d="M12 14v6"/><path d="M8 20h8"/></svg>';
-        }
-        if (suit === "Swords") {
-          return '<svg class="suit-swords" width="' + s + '" height="' + s + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 2v15"/><path d="M9 5l3-3 3 3"/><path d="M7 17h10"/><path d="M12 17v5"/></svg>';
-        }
-        if (suit === "Pentacles") {
-          return '<svg class="suit-pentacles" width="' + s + '" height="' + s + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="9"/><path d="M12 4.5l2.2 6.8h7.1l-5.7 4.2 2.2 6.8-5.8-4.2-5.8 4.2 2.2-6.8-5.7-4.2h7.1z"/></svg>';
-        }
-        return '<svg class="suit-major" width="' + s + '" height="' + s + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="8" stroke-opacity="0.5"/><path d="M12 2l2.2 7.2L21 12l-6.8 2.8L12 22l-2.2-7.2L3 12l6.8-2.8L12 2z"/></svg>';
-      }
-
-      /* Map card ID (0-77) to local GitHub Pages Cards/ folder (capital C) */
-      function getCardImagePath(card) {
-        if (card.id >= 0 && card.id <= 21) {
-          return "Cards/m" + String(card.id).padStart(2, "0") + ".jpg";
-        }
-        if (card.id >= 22 && card.id <= 35) {
-          return "Cards/w" + String(card.id - 21).padStart(2, "0") + ".jpg";
-        }
-        if (card.id >= 36 && card.id <= 49) {
-          return "Cards/c" + String(card.id - 35).padStart(2, "0") + ".jpg";
-        }
-        if (card.id >= 50 && card.id <= 63) {
-          return "Cards/s" + String(card.id - 49).padStart(2, "0") + ".jpg";
-        }
-        return "Cards/p" + String(card.id - 63).padStart(2, "0") + ".jpg";
-      }
-
-      function renderCardFaceFallbackHTML(card, reversed, compact) {
-        var emblemSize = compact ? 16 : 32;
-        var label = card.arcana === "Major" ? "ARCANA" : card.suit.slice(0, 1).toUpperCase();
-        var orientHtml = compact
-          ? ""
-          : '<div class="card-orient ' + (reversed ? "is-reversed" : "") + '">' + (reversed ? "Reversed" : "Upright") + "</div>";
-        return (
-          '<div class="card-face ' + (compact ? "compact" : "") + '">' +
-            '<div class="card-top-meta"><span>' + escapeHtml(card.numeral) + '</span><span>' + label + '</span></div>' +
-            '<div class="card-emblem-wrap ' + (reversed ? "is-reversed" : "") + '">' + getSuitSVG(card.suit, emblemSize) + '</div>' +
-            '<div class="card-bottom-meta">' +
-              '<div class="card-name">' + escapeHtml(card.name) + '</div>' +
-              orientHtml +
-            '</div>' +
-          '</div>'
-        );
-      }
-
       function renderCardFaceHTML(card, reversed, compact) {
-        var imgSrc = getCardImagePath(card);
+        var cls = 'card-shell' + (compact ? ' compact' : '') + (reversed ? ' reversed-rot' : '');
         return (
-          '<div class="card-img-wrap ' + (compact ? "compact" : "") + '">' +
-            '<img src="' + imgSrc + '" alt="' + escapeHtml(card.name) + '" loading="lazy" decoding="async" class="card-img ' + (reversed ? "is-reversed" : "") + '" onerror="this.style.display=\'none\';if(this.nextElementSibling){this.nextElementSibling.style.display=\'block\';}" />' +
-            '<div class="card-fallback">' + renderCardFaceFallbackHTML(card, reversed, compact) + '</div>' +
+          '<div class="' + cls + '">' +
+            '<div class="card-fallback">' +
+              '<div class="card-num-label">' + escapeHtml(card.roman) + '</div>' +
+              '<div class="card-center-glyph">' + escapeHtml(card.name.charAt(0)) + '</div>' +
+              '<div class="card-title-label">' + escapeHtml(card.name) + '</div>' +
+            '</div>' +
+            '<img class="card-img" src="' + escapeHtml(card.image) + '" alt="' + escapeHtml(card.name) + '" loading="lazy" onerror="this.style.display=\'none\';" />' +
           '</div>'
         );
       }
 
       /* ============================================================
-         5. VIEW RENDERERS
+         7. VIEW RENDERERS
          ============================================================ */
       function renderDailyView() {
-        var todayStr = new Date().toLocaleDateString(undefined, { weekday: "long", month: "long", day: "numeric" });
-        if (state.dailyReading && state.dailyReading.cards && state.dailyReading.cards.length === 1) {
-          var slot = state.dailyReading.cards[0];
-          var card = getCardById(slot.cardId);
-          var chips = card.keywords.map(function (k) {
-            return '<span class="chip">' + escapeHtml(k) + '</span>';
-          }).join("");
+        var todayStr = new Date().toLocaleDateString(undefined, { weekday: 'long', month: 'long', day: 'numeric' });
+        if (state.dailyReading && state.dailyReading.card) {
+          var dc = state.dailyReading.card;
+          var card = getCardById(dc.id);
+          var isRev = !!dc.reversed;
+          var text = isRev ? card.reversed : card.upright;
+
           return (
-            '<div class="stack-lg fade-in">' +
+            '<div class="stack-md fade-in">' +
               '<div class="text-center">' +
                 '<div class="eyebrow">' + escapeHtml(todayStr) + '</div>' +
                 '<h2 class="heading-xl">Card of the Day</h2>' +
               '</div>' +
-              '<div style="max-width:210px;margin:0 auto;">' +
-                '<button type="button" class="card-aspect" data-action="open-card" data-card-id="' + card.id + '" data-reversed="' + (slot.reversed ? "1" : "0") + '" data-pos-name="Today\'s Guidance" data-pos-desc="The core energy, lesson, or focus for your day.">' +
-                  renderCardFaceHTML(card, slot.reversed, false) +
+              '<div class="grid-1">' +
+                '<button type="button" class="card-aspect" data-action="open-card" data-card-id="' + card.id + '" data-reversed="' + (isRev ? '1' : '0') + '" data-pos-name="Daily Guidance" data-pos-desc="The core energy, lesson, or opportunity guiding your day.">' +
+                  renderCardFaceHTML(card, isRev, false) +
                 '</button>' +
               '</div>' +
-              '<div class="glass stack-md" style="padding:16px;">' +
+              '<div class="glass stack-sm" style="padding:15px;">' +
                 '<div class="row-between">' +
-                  '<div>' +
-                    '<div class="heading-lg">' + escapeHtml(card.name) + '</div>' +
-                    '<div class="text-muted" style="font-size:12px;">' + escapeHtml(card.arcana) + ' Arcana • ' + escapeHtml(card.element) + '</div>' +
-                  '</div>' +
-                  '<span class="badge ' + (slot.reversed ? "reversed" : "") + '">' + (slot.reversed ? "Reversed" : "Upright") + '</span>' +
+                  '<h3 class="heading-lg" style="font-size:16px;">' + escapeHtml(card.name) + '</h3>' +
+                  '<span class="badge ' + (isRev ? 'reversed' : 'upright') + '">' + (isRev ? 'Reversed' : 'Upright') + '</span>' +
                 '</div>' +
-                '<div class="row-wrap">' + chips + '</div>' +
-                '<p style="color:#e2e8f0;font-size:13px;line-height:1.55;">' + escapeHtml(slot.reversed ? card.reversed : card.upright) + '</p>' +
-                '<div class="row-between" style="gap:8px;padding-top:4px;">' +
-                  '<button type="button" class="btn-outline flex-1" data-action="open-card" data-card-id="' + card.id + '" data-reversed="' + (slot.reversed ? "1" : "0") + '" data-pos-name="Today\'s Guidance" data-pos-desc="The core energy, lesson, or focus for your day.">Full Meaning</button>' +
-                  '<button type="button" class="btn-gold flex-1" style="border-radius:12px;padding:10px 14px;" data-action="open-save-modal" data-spread-id="daily">Save to Journal</button>' +
+                '<div class="row-wrap">' +
+                  '<span class="badge neutral">' + escapeHtml(card.element) + '</span>' +
+                  '<span class="badge neutral">' + escapeHtml(card.sign) + '</span>' +
                 '</div>' +
+                '<p style="font-size:13px;line-height:1.58;color:#e8e9f3;">' + escapeHtml(text) + '</p>' +
               '</div>' +
-              '<div class="text-center">' +
-                '<button type="button" data-action="start-spread" data-spread-id="daily" style="font-size:12px;color:#94a3b8;text-decoration:underline;text-underline-offset:4px;">Pick a fresh Card of the Day</button>' +
+              '<div class="row-between" style="gap:8px;">' +
+                '<button type="button" class="btn-outline flex-1" data-action="start-spread" data-spread-id="daily">Draw Fresh Card</button>' +
+                '<button type="button" class="btn-gold flex-1" style="border-radius:12px;padding:10px 14px;" data-action="open-save-modal" data-spread-id="daily">Save to Journal</button>' +
               '</div>' +
             '</div>'
           );
         }
 
         return (
-          '<div class="stack-lg fade-in" style="padding:26px 0;text-align:center;">' +
+          '<div class="stack-lg fade-in text-center" style="padding:30px 0;">' +
             '<div>' +
               '<div class="eyebrow">' + escapeHtml(todayStr) + '</div>' +
-              '<h2 class="heading-xl">Draw Your Daily Card</h2>' +
-              '<p class="text-muted" style="font-size:12px;max-width:290px;margin:8px auto 0;">Take a quiet breath, set an intention, and pick one card face-down from the shuffled 78-card deck.</p>' +
+              '<h2 class="heading-xl">Draw Today’s Card</h2>' +
+              '<p class="text-muted" style="font-size:12px;max-width:280px;margin:8px auto 0;">Pick one card face-down from the shuffled 78-card Rider-Waite-Smith deck.</p>' +
             '</div>' +
-            '<div style="width:170px;margin:0 auto;">' +
-              '<button type="button" class="card-aspect card-back" data-action="start-spread" data-spread-id="daily" aria-label="Shuffle and pick daily card">' +
-                getCardBackSVG(false) +
-              '</button>' +
+            '<div style="width:140px;margin:0 auto;">' +
+              '<button type="button" class="card-aspect card-back" data-action="start-spread" data-spread-id="daily" aria-label="Draw Card of the Day">' + getCardBackSVG(false) + '</button>' +
             '</div>' +
-            '<div>' +
-              '<button type="button" class="btn-gold" data-action="start-spread" data-spread-id="daily">Shuffle &amp; Pick Card</button>' +
-            '</div>' +
+            '<div><button type="button" class="btn-gold" data-action="start-spread" data-spread-id="daily">Shuffle &amp; Draw</button></div>' +
           '</div>'
         );
       }
 
       function renderSpreadsView() {
-        var order = ["daily", "ppf", "mbs", "shadow", "project", "decision", "relationship", "week", "celtic"];
+        var order = [
+          'daily', 'ppf', 'mbs', 'shadow', 'creative', 'decision',
+          'pastlife', 'dream', 'selfcare',
+          'relationship', 'career', 'fullmoon',
+          'week', 'celtic', 'yearwheel'
+        ];
         var items = order.map(function (id) {
           var sp = SPREADS[id];
-          var countLabel = sp.positions.length + " " + (sp.positions.length === 1 ? "card" : "cards");
+          var cnt = sp.positions.length + ' ' + (sp.positions.length === 1 ? 'card' : 'cards');
           return (
             '<button type="button" class="glass spread-item" data-action="start-spread" data-spread-id="' + sp.id + '">' +
               '<div style="min-width:0;">' +
-                '<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">' +
+                '<div style="display:flex;align-items:center;gap:7px;flex-wrap:wrap;">' +
                   '<span class="heading-md text-gold">' + escapeHtml(sp.name) + '</span>' +
-                  '<span class="badge neutral">' + countLabel + '</span>' +
+                  '<span class="badge neutral">' + cnt + '</span>' +
+                  (sp.isNew ? '<span class="badge">New</span>' : '') +
                 '</div>' +
                 '<div class="text-muted" style="font-size:12px;margin-top:4px;">' + escapeHtml(sp.desc) + '</div>' +
               '</div>' +
-              '<div class="chevron-circle" aria-hidden="true">›</div>' +
+              '<div class="chevron-circle" aria-hidden="true">&#8250;</div>' +
             '</button>'
           );
-        }).join("");
+        }).join('');
 
         return (
           '<div class="stack-md fade-in">' +
             '<div>' +
-              '<h2 class="heading-xl" style="font-size:20px;">Choose a Spread</h2>' +
-              '<p class="text-muted" style="font-size:12px;margin-top:2px;">Select a layout to shuffle the deck and pick each card face-down.</p>' +
+              '<h2 class="heading-xl" style="font-size:20px;">Tarot Spreads</h2>' +
+              '<p class="text-muted" style="font-size:12px;margin-top:2px;">15 layouts with automatic Notable Patterns analysis on 3+ card spreads.</p>' +
             '</div>' +
             '<div class="stack-sm">' + items + '</div>' +
           '</div>'
@@ -1476,196 +1835,152 @@
       }
 
       function renderDeckPickerView(spread) {
-        var currentIndex = state.pickedSlots.length;
+        var currentIndex = state.pickedCards.length;
         if (currentIndex >= spread.positions.length) {
-          return renderCompletedSpreadView(spread, state.pickedSlots);
+          return renderCompletedSpreadView(spread, state.pickedCards);
         }
         var currentPos = spread.positions[currentIndex];
         var dots = spread.positions.map(function (_, i) {
-          var cls = i < currentIndex ? "done" : (i === currentIndex ? "current" : "");
+          var cls = i < currentIndex ? 'done' : (i === currentIndex ? 'current' : '');
           return '<span class="progress-dot ' + cls + '"></span>';
-        }).join("");
+        }).join('');
 
         var deckButtons = state.deckOrder.map(function (_, idx) {
           var picked = !!state.pickedDeckIndices[idx];
           return (
-            '<button type="button" class="deck-card-btn ' + (picked ? "picked" : "") + '" data-action="pick-card" data-deck-idx="' + idx + '" aria-label="Pick card ' + (idx + 1) + '">' +
+            '<button type="button" class="deck-card-btn ' + (picked ? 'picked' : '') + '" data-action="pick-card" data-deck-idx="' + idx + '" aria-label="Pick card ' + (idx + 1) + '">' +
               getCardBackSVG(true) +
             '</button>'
           );
-        }).join("");
+        }).join('');
 
-        var backTab = state.activeSpreadId === "daily" ? "daily" : "spreads";
+        var backTab = state.activeSpreadId === 'daily' ? 'daily' : 'spreads';
         return (
           '<div class="stack-md fade-in">' +
             '<div class="row-between">' +
-              '<button type="button" class="btn-ghost" data-action="nav" data-tab="' + backTab + '">‹ Back</button>' +
-              '<button type="button" class="btn-outline btn-sm" data-action="shuffle-deck">Shuffle Deck</button>' +
+              '<button type="button" class="btn-ghost" data-action="nav" data-tab="' + backTab + '">&#8249; Back</button>' +
+              '<div style="display:flex;gap:6px;">' +
+                '<button type="button" class="btn-outline btn-sm" data-action="shuffle-deck">Shuffle</button>' +
+                '<button type="button" class="btn-gold btn-sm" data-action="quick-draw">Pick for Me</button>' +
+              '</div>' +
             '</div>' +
-            '<div class="glass text-center" style="padding:16px;">' +
+            '<div class="glass text-center" style="padding:15px;">' +
               '<div class="eyebrow">' + escapeHtml(spread.name) + '</div>' +
-              '<h2 class="heading-xl" style="font-size:20px;">Select card ' + (currentIndex + 1) + ' of ' + spread.positions.length + '</h2>' +
+              '<h2 class="heading-xl" style="font-size:19px;">Select card ' + (currentIndex + 1) + ' of ' + spread.positions.length + '</h2>' +
               '<div class="text-gold" style="font-size:13px;font-weight:600;margin-top:4px;">' + escapeHtml(currentPos.name) + '</div>' +
               '<div class="text-muted" style="font-size:12px;margin-top:2px;">' + escapeHtml(currentPos.desc) + '</div>' +
               '<div class="progress-row">' + dots + '</div>' +
             '</div>' +
-            '<div class="text-center text-muted" style="font-size:11px;">Trust your intuition and tap a card back below</div>' +
+            '<div class="text-center text-muted" style="font-size:11px;">Tap a card back below, or use <strong>Pick for Me</strong> to auto-fill</div>' +
             '<div id="deck-grid" class="deck-grid">' + deckButtons + '</div>' +
           '</div>'
         );
       }
 
-      function renderCelticCross(spread, cards) {
-        var gridMap = [
-          { slot: 4, col: 2, row: 1 },
-          { slot: 9, col: 4, row: 1 },
-          { slot: 2, col: 1, row: 2 },
-          { slot: 0, col: 2, row: 2 },
-          { slot: 1, col: 2, row: 2, cross: true },
-          { slot: 3, col: 3, row: 2 },
-          { slot: 8, col: 4, row: 2 },
-          { slot: 5, col: 2, row: 3 },
-          { slot: 7, col: 4, row: 3 },
-          { slot: 6, col: 4, row: 4 }
-        ];
-        var cells = gridMap.map(function (item) {
-          var slot = cards[item.slot];
-          var card = getCardById(slot.cardId);
-          var pos = spread.positions[item.slot];
-          var style = "grid-column:" + item.col + ";grid-row:" + item.row + ";";
+      function renderCompletedSpreadView(spread, drawn) {
+        var backTab = spread.id === 'daily' ? 'daily' : 'spreads';
+        var isCompact = drawn.length >= 3;
+
+        var cardsHtml = drawn.map(function (item, idx) {
+          var c = getCardById(item.id);
+          var pos = spread.positions[idx];
           return (
-            '<button type="button" class="celtic-slot ' + (item.cross ? "cross" : "") + '" style="' + style + '" data-action="open-card" data-card-id="' + card.id + '" data-reversed="' + (slot.reversed ? "1" : "0") + '" data-pos-name="' + escapeHtml(pos.name) + '" data-pos-desc="' + escapeHtml(pos.desc) + '">' +
-              renderCardFaceHTML(card, slot.reversed, true) +
-              (item.cross ? "" : '<span class="slot-num">' + (item.slot + 1) + '</span>') +
-            '</button>'
+            '<div style="display:flex;flex-direction:column;align-items:center;gap:4px;">' +
+              '<button type="button" class="card-aspect" data-action="open-card" data-card-id="' + c.id + '" data-reversed="' + (item.reversed ? '1' : '0') + '" data-pos-name="' + escapeHtml(pos.name) + '" data-pos-desc="' + escapeHtml(pos.desc) + '">' +
+                renderCardFaceHTML(c, item.reversed, isCompact) +
+              '</button>' +
+              '<div class="text-center" style="width:100%;">' +
+                '<div class="eyebrow" style="font-size:8px;letter-spacing:0.06em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">' + escapeHtml(pos.name) + '</div>' +
+                '<div class="font-serif" style="font-size:9px;color:#e2e8f0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">' + escapeHtml(c.name) + (item.reversed ? ' (R)' : '') + '</div>' +
+              '</div>' +
+            '</div>'
           );
-        }).join("");
+        }).join('');
 
-        return (
-          '<div class="glass-silver" style="padding:12px;">' +
-            '<div class="celtic-grid">' + cells + '</div>' +
-            '<p class="text-center text-muted" style="font-size:10px;margin-top:10px;">Card 2 crosses Card 1 at the center. Tap any card below for full details.</p>' +
-          '</div>'
-        );
-      }
+        var patternsHtml = renderPatternsPanelHTML(drawn);
 
-      function renderCompletedSpreadView(spread, cards) {
-        var backTab = spread.id === "daily" ? "daily" : "spreads";
-        var layoutHtml = "";
-        if (spread.id === "celtic") {
-          layoutHtml = renderCelticCross(spread, cards);
-        } else {
-          var gridClass = "grid-auto";
-          if (cards.length === 1) gridClass = "grid-1";
-          else if (cards.length === 3) gridClass = "grid-3";
-          else if (cards.length === 4) gridClass = "grid-2";
-          var compact = cards.length >= 3;
-
-          var cardsHtml = cards.map(function (slot, i) {
-            var card = getCardById(slot.cardId);
-            var pos = spread.positions[i];
-            return (
-              '<div style="display:flex;flex-direction:column;align-items:center;gap:6px;">' +
-                '<button type="button" class="card-aspect" data-action="open-card" data-card-id="' + card.id + '" data-reversed="' + (slot.reversed ? "1" : "0") + '" data-pos-name="' + escapeHtml(pos.name) + '" data-pos-desc="' + escapeHtml(pos.desc) + '">' +
-                  renderCardFaceHTML(card, slot.reversed, compact) +
-                '</button>' +
-                '<div class="text-center">' +
-                  '<div class="eyebrow" style="font-size:9px;letter-spacing:0.1em;">' + escapeHtml(pos.name) + '</div>' +
-                  '<div class="font-serif" style="font-size:11px;color:#e2e8f0;margin-top:1px;">' + escapeHtml(card.name) + '</div>' +
-                  '<div style="font-size:9px;color:' + (slot.reversed ? "#fda4af" : "#94a3b8") + ';">' + (slot.reversed ? "Reversed" : "Upright") + '</div>' +
-                '</div>' +
-              '</div>'
-            );
-          }).join("");
-
-          layoutHtml = '<div class="' + gridClass + '">' + cardsHtml + '</div>';
-        }
-
-        var summaryList = cards.map(function (slot, i) {
-          var card = getCardById(slot.cardId);
+        var summaryList = drawn.map(function (item, i) {
+          var c = getCardById(item.id);
           var pos = spread.positions[i];
           return (
-            '<button type="button" class="glass-silver" style="width:100%;text-align:left;padding:12px;display:flex;gap:10px;align-items:flex-start;" data-action="open-card" data-card-id="' + card.id + '" data-reversed="' + (slot.reversed ? "1" : "0") + '" data-pos-name="' + escapeHtml(pos.name) + '" data-pos-desc="' + escapeHtml(pos.desc) + '">' +
-              '<div style="width:26px;height:26px;border-radius:8px;background:#13162b;border:1px solid rgba(212,175,55,0.35);display:flex;align-items:center;justify-content:center;font-family:var(--font-serif);font-size:11px;color:var(--gold-300);flex-shrink:0;">' + (i + 1) + '</div>' +
+            '<button type="button" class="glass-silver" style="width:100%;text-align:left;padding:11px;display:flex;gap:10px;align-items:flex-start;" data-action="open-card" data-card-id="' + c.id + '" data-reversed="' + (item.reversed ? '1' : '0') + '" data-pos-name="' + escapeHtml(pos.name) + '" data-pos-desc="' + escapeHtml(pos.desc) + '">' +
+              '<div class="lib-thumb">' +
+                '<span style="font-family:var(--font-serif);font-size:10px;color:var(--gold-300);">' + escapeHtml(c.roman) + '</span>' +
+                '<img src="' + escapeHtml(c.image) + '" alt="" loading="lazy" style="' + (item.reversed ? 'transform:rotate(180deg);' : '') + '" onerror="this.style.display=\'none\';" />' +
+              '</div>' +
               '<div style="flex:1;min-width:0;">' +
                 '<div class="row-between">' +
                   '<span class="eyebrow" style="font-size:9px;">' + escapeHtml(pos.name) + '</span>' +
-                  '<span class="badge ' + (slot.reversed ? "reversed" : "") + '">' + (slot.reversed ? "Reversed" : "Upright") + '</span>' +
+                  '<span class="badge ' + (item.reversed ? 'reversed' : 'upright') + '">' + (item.reversed ? 'Reversed' : 'Upright') + '</span>' +
                 '</div>' +
-                '<div class="heading-md" style="margin-top:2px;">' + escapeHtml(card.name) + '</div>' +
-                '<div style="font-size:12px;color:#cbd5e1;margin-top:3px;">' + escapeHtml(slot.reversed ? card.reversed : card.upright) + '</div>' +
+                '<div class="heading-md" style="margin-top:2px;">' + escapeHtml(c.name) + '</div>' +
+                '<div class="text-muted" style="font-size:11px;margin-top:2px;">' + escapeHtml(c.element) + ' &bull; ' + escapeHtml(c.sign) + '</div>' +
               '</div>' +
             '</button>'
           );
-        }).join("");
+        }).join('');
 
         return (
           '<div class="stack-md fade-in">' +
             '<div class="row-between">' +
-              '<button type="button" class="btn-ghost" data-action="nav" data-tab="' + backTab + '">‹ Done</button>' +
+              '<button type="button" class="btn-ghost" data-action="nav" data-tab="' + backTab + '">&#8249; Done</button>' +
               '<div style="display:flex;gap:6px;">' +
                 '<button type="button" class="btn-outline btn-sm" data-action="start-spread" data-spread-id="' + spread.id + '">Draw Again</button>' +
-                '<button type="button" class="btn-gold btn-sm" data-action="open-save-modal" data-spread-id="' + spread.id + '">Save Reading</button>' +
+                '<button type="button" class="btn-gold btn-sm" data-action="open-save-modal" data-spread-id="' + spread.id + '">Save</button>' +
               '</div>' +
             '</div>' +
             '<div class="text-center">' +
               '<h2 class="heading-lg">' + escapeHtml(spread.name) + '</h2>' +
-              '<p class="text-muted" style="font-size:11px;margin-top:2px;">Tap any card to read its full meaning</p>' +
+              '<p class="text-muted" style="font-size:11px;margin-top:2px;">Tap any card for astrology, numerology &amp; full meanings</p>' +
             '</div>' +
-            layoutHtml +
+            '<div class="' + spread.gridClass + '">' + cardsHtml + '</div>' +
+            patternsHtml +
             '<div class="stack-sm">' + summaryList + '</div>' +
           '</div>'
         );
       }
 
       function renderLibraryView() {
-        var filters = ["All", "Major", "Wands", "Cups", "Swords", "Pentacles"];
+        var filters = ['All', 'Major', 'Wands', 'Cups', 'Swords', 'Pentacles'];
         var q = state.libraryQuery.trim().toLowerCase();
-        var notes = safeReadJSON(STORAGE_KEYS.notes, {});
-
-        var filtered = TAROT_CARDS.filter(function (card) {
-          var matchFilter = state.libraryFilter === "All" || card.suit === state.libraryFilter;
-          var matchQuery = !q ||
-            card.name.toLowerCase().indexOf(q) !== -1 ||
-            card.suit.toLowerCase().indexOf(q) !== -1 ||
-            card.keywords.some(function (k) { return k.toLowerCase().indexOf(q) !== -1; });
-          return matchFilter && matchQuery;
+        var filtered = CARDS.filter(function (c) {
+          var mf = state.libraryFilter === 'All' || c.suit === state.libraryFilter;
+          var mq = !q ||
+            c.name.toLowerCase().indexOf(q) !== -1 ||
+            c.sign.toLowerCase().indexOf(q) !== -1 ||
+            c.element.toLowerCase().indexOf(q) !== -1 ||
+            c.keywords.some(function (k) { return k.toLowerCase().indexOf(q) !== -1; });
+          return mf && mq;
         });
 
-        var filterHtml = filters.map(function (f) {
-          var label = f === "Major" ? "Major Arcana" : f;
-          return '<button type="button" class="filter-chip ' + (state.libraryFilter === f ? "active" : "") + '" data-action="set-filter" data-filter="' + f + '">' + label + '</button>';
-        }).join("");
+        var fHtml = filters.map(function (f) {
+          return '<button type="button" class="filter-chip ' + (state.libraryFilter === f ? 'active' : '') + '" data-action="set-filter" data-filter="' + f + '">' + f + '</button>';
+        }).join('');
 
-        var listHtml = filtered.map(function (card) {
-          var imgSrc = getCardImagePath(card);
+        var lHtml = filtered.map(function (c) {
           return (
-            '<button type="button" class="glass-silver" style="width:100%;text-align:left;padding:10px 12px;display:flex;align-items:center;gap:12px;" data-action="open-card" data-card-id="' + card.id + '" data-reversed="0">' +
-              '<div class="lib-thumb-wrap">' +
-                '<img src="' + imgSrc + '" alt="' + escapeHtml(card.name) + '" loading="lazy" decoding="async" class="card-img" onerror="this.style.display=\'none\';if(this.nextElementSibling){this.nextElementSibling.style.display=\'flex\';}" />' +
-                '<div class="lib-thumb-fallback">' +
-                  getSuitSVG(card.suit, 18) +
-                  '<span style="font-size:7px;font-family:var(--font-serif);color:var(--gold-300);margin-top:2px;">' + escapeHtml(card.numeral) + '</span>' +
-                '</div>' +
+            '<button type="button" class="glass-silver" style="width:100%;text-align:left;padding:10px 12px;display:flex;align-items:center;gap:12px;" data-action="open-card" data-card-id="' + c.id + '" data-reversed="0">' +
+              '<div class="lib-thumb">' +
+                '<span style="font-family:var(--font-serif);font-size:10px;color:var(--gold-300);">' + escapeHtml(c.roman) + '</span>' +
+                '<img src="' + escapeHtml(c.image) + '" alt="" loading="lazy" onerror="this.style.display=\'none\';" />' +
               '</div>' +
               '<div style="flex:1;min-width:0;">' +
                 '<div class="row-between">' +
-                  '<span class="heading-md" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">' + escapeHtml(card.name) + '</span>' +
-                  '<span class="badge neutral">' + escapeHtml(card.suit) + '</span>' +
+                  '<span class="heading-md">' + escapeHtml(c.name) + '</span>' +
+                  '<span class="badge neutral">' + escapeHtml(c.element) + '</span>' +
                 '</div>' +
-                '<div class="text-muted" style="font-size:11px;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">' + escapeHtml(card.keywords.join(" • ")) + '</div>' +
+                '<div class="text-muted" style="font-size:11px;margin-top:2px;">' + escapeHtml(c.sign) + '</div>' +
               '</div>' +
-              (notes[card.id] ? '<span class="note-dot" title="Has personal note"></span>' : '') +
             '</button>'
           );
-        }).join("");
+        }).join('');
 
         return (
           '<div class="stack-md fade-in">' +
-            '<input id="library-search" type="text" class="input-box" value="' + escapeHtml(state.libraryQuery) + '" placeholder="Search cards by name, keyword, or suit..." />' +
-            '<div class="filter-row">' + filterHtml + '</div>' +
-            '<div class="text-muted" style="font-size:11px;">' + filtered.length + ' card' + (filtered.length === 1 ? "" : "s") + '</div>' +
-            '<div class="stack-sm">' + listHtml + '</div>' +
+            '<input id="library-search" type="text" class="input-box" value="' + escapeHtml(state.libraryQuery) + '" placeholder="Search 78 cards by name, sign, element, or keyword..." />' +
+            '<div class="filter-row">' + fHtml + '</div>' +
+            '<div class="text-muted" style="font-size:11px;">' + filtered.length + ' card' + (filtered.length === 1 ? '' : 's') + '</div>' +
+            '<div class="stack-sm">' + lHtml + '</div>' +
           '</div>'
         );
       }
@@ -1675,38 +1990,38 @@
         if (!Array.isArray(entries) || entries.length === 0) {
           return (
             '<div class="fade-in text-center" style="padding:60px 16px;">' +
-              '<div style="width:52px;height:52px;border-radius:999px;border:1px solid rgba(212,175,55,0.35);background:var(--bg-800);margin:0 auto 14px;display:flex;align-items:center;justify-content:center;color:var(--gold-400);">✦</div>' +
+              '<div style="width:52px;height:52px;border-radius:999px;border:1px solid rgba(212,175,55,0.35);background:var(--bg-800);margin:0 auto 14px;display:flex;align-items:center;justify-content:center;color:var(--gold-400);">&#10022;</div>' +
               '<h2 class="heading-md" style="font-size:17px;">Your Journal is Empty</h2>' +
-              '<p class="text-muted" style="font-size:12px;max-width:260px;margin:6px auto 0;">Save readings from your Daily draw or Spreads tab to track patterns and reflections over time.</p>' +
+              '<p class="text-muted" style="font-size:12px;max-width:260px;margin:6px auto 0;">Save readings from Daily or Spreads to revisit patterns and reflections.</p>' +
             '</div>'
           );
         }
 
         var cardsHtml = entries.map(function (entry) {
-          var spread = SPREADS[entry.spreadId] || { name: "Reading", positions: [] };
+          var spread = SPREADS[entry.spreadId] || { name: 'Reading', positions: [] };
           var expanded = state.expandedJournalId === entry.id;
-          var badges = (entry.cards || []).map(function (slot) {
-            var card = getCardById(slot.cardId);
-            return '<span class="badge ' + (slot.reversed ? "reversed" : "neutral") + '">' + escapeHtml(card.name) + (slot.reversed ? " (R)" : "") + '</span>';
-          }).join("");
+          var badges = (entry.cards || []).slice(0, 5).map(function (dc) {
+            var c = getCardById(dc.id);
+            return '<span class="badge ' + (dc.reversed ? 'reversed' : 'neutral') + '">' + escapeHtml(c.name) + (dc.reversed ? ' (R)' : '') + '</span>';
+          }).join('') + ((entry.cards && entry.cards.length > 5) ? '<span class="badge neutral">+' + (entry.cards.length - 5) + ' more</span>' : '');
 
-          var detailHtml = "";
+          var detailHtml = '';
           if (expanded) {
-            var rows = (entry.cards || []).map(function (slot, i) {
-              var card = getCardById(slot.cardId);
-              var posName = (spread.positions[i] && spread.positions[i].name) || ("Card " + (i + 1));
+            var rows = (entry.cards || []).map(function (dc, i) {
+              var c = getCardById(dc.id);
+              var posName = (spread.positions[i] && spread.positions[i].name) || ('Card ' + (i + 1));
               return (
-                '<button type="button" style="width:100%;display:flex;justify-content:space-between;align-items:center;padding:6px 8px;border-radius:8px;background:rgba(11,13,23,0.5);font-size:12px;" data-action="open-card" data-card-id="' + card.id + '" data-reversed="' + (slot.reversed ? "1" : "0") + '" data-pos-name="' + escapeHtml(posName) + '">' +
-                  '<span class="text-gold">' + escapeHtml(posName) + ': <strong class="font-serif" style="color:#fff;">' + escapeHtml(card.name) + '</strong></span>' +
-                  '<span style="font-size:10px;color:' + (slot.reversed ? "#fda4af" : "#94a3b8") + ';">' + (slot.reversed ? "Reversed" : "Upright") + '</span>' +
+                '<button type="button" style="width:100%;display:flex;justify-content:space-between;align-items:center;padding:7px 10px;border-radius:8px;background:rgba(11,13,23,0.55);font-size:12px;" data-action="open-card" data-card-id="' + c.id + '" data-reversed="' + (dc.reversed ? '1' : '0') + '" data-pos-name="' + escapeHtml(posName) + '">' +
+                  '<span class="text-gold">' + escapeHtml(posName) + ': <strong class="font-serif" style="color:#fff;">' + escapeHtml(c.name) + '</strong></span>' +
+                  '<span class="badge ' + (dc.reversed ? 'reversed' : 'upright') + '">' + (dc.reversed ? 'Rev' : 'Up') + '</span>' +
                 '</button>'
               );
-            }).join("");
+            }).join('');
 
             detailHtml =
               '<div class="stack-sm" style="padding:10px 14px 14px;border-top:1px solid rgba(148,163,184,0.16);">' +
                 rows +
-                '<textarea id="journal-note-' + escapeHtml(entry.id) + '" rows="3" class="input-box" style="resize:none;font-size:12px;" placeholder="Add reflection notes...">' + escapeHtml(entry.notes || "") + '</textarea>' +
+                '<textarea id="journal-note-' + escapeHtml(entry.id) + '" rows="3" class="input-box" style="resize:none;font-size:12px;" placeholder="Add reflection notes...">' + escapeHtml(entry.notes || '') + '</textarea>' +
                 '<div class="row-between">' +
                   '<button type="button" data-action="delete-journal" data-entry-id="' + escapeHtml(entry.id) + '" style="font-size:12px;color:#fda4af;padding:6px 10px;">Delete</button>' +
                   '<button type="button" class="btn-outline btn-sm" data-action="update-journal-note" data-entry-id="' + escapeHtml(entry.id) + '">Save Notes</button>' +
@@ -1718,22 +2033,22 @@
             '<div class="glass" style="overflow:hidden;">' +
               '<button type="button" style="width:100%;text-align:left;padding:14px;display:flex;justify-content:space-between;align-items:flex-start;gap:10px;" data-action="toggle-journal" data-entry-id="' + escapeHtml(entry.id) + '">' +
                 '<div style="flex:1;min-width:0;">' +
-                  '<div class="eyebrow" style="font-size:9px;">' + escapeHtml(spread.name) + ' • <span class="text-muted">' + escapeHtml(entry.dateStr) + '</span></div>' +
-                  '<div class="heading-md" style="margin-top:4px;">' + escapeHtml(entry.question || "Untitled Reading") + '</div>' +
+                  '<div class="eyebrow" style="font-size:9px;">' + escapeHtml(spread.name) + ' &bull; <span class="text-muted">' + escapeHtml(entry.dateStr) + '</span></div>' +
+                  '<div class="heading-md" style="margin-top:4px;">' + escapeHtml(entry.question || 'Untitled Reading') + '</div>' +
                   '<div class="row-wrap" style="margin-top:8px;">' + badges + '</div>' +
                 '</div>' +
-                '<span class="text-muted" style="font-size:14px;">' + (expanded ? "⌃" : "⌄") + '</span>' +
+                '<span class="text-muted" style="font-size:14px;">' + (expanded ? '&#9652;' : '&#9662;') + '</span>' +
               '</button>' +
               detailHtml +
             '</div>'
           );
-        }).join("");
+        }).join('');
 
         return (
           '<div class="stack-md fade-in">' +
             '<div class="row-between">' +
               '<h2 class="heading-xl" style="font-size:20px;">Reading Log</h2>' +
-              '<span class="text-muted" style="font-size:12px;">' + entries.length + ' entr' + (entries.length === 1 ? "y" : "ies") + '</span>' +
+              '<span class="text-muted" style="font-size:12px;">' + entries.length + ' entr' + (entries.length === 1 ? 'y' : 'ies') + '</span>' +
             '</div>' +
             '<div class="stack-sm">' + cardsHtml + '</div>' +
           '</div>'
@@ -1741,38 +2056,96 @@
       }
 
       /* ============================================================
-         6. CORE RENDER & HEADER SYNC
+         8. CARD DETAIL MODAL (ENRICHED METADATA)
+         ============================================================ */
+      function openCardModal(cardId, isRev, posName, posDesc) {
+        var card = getCardById(cardId);
+        var body = document.getElementById('card-modal-body');
+        if (!body) return;
+        var notes = safeReadJSON(STORAGE_KEYS.notes, {});
+        var chips = card.keywords.map(function (k) { return '<span class="chip">' + escapeHtml(k) + '</span>'; }).join('');
+
+        body.innerHTML =
+          '<div class="stack-md">' +
+            '<div class="row-between" style="align-items:flex-start;">' +
+              '<div>' +
+                (posName ? '<div class="eyebrow">' + escapeHtml(posName) + '</div>' : '') +
+                '<h3 class="heading-xl" style="font-size:20px;">' + escapeHtml(card.name) + '</h3>' +
+                '<div class="row-wrap" style="margin-top:4px;">' +
+                  '<span class="badge ' + (isRev ? 'reversed' : 'upright') + '">' + (isRev ? 'Reversed' : 'Upright') + '</span>' +
+                  '<span class="badge neutral">' + escapeHtml(card.arcana) + '</span>' +
+                '</div>' +
+              '</div>' +
+              '<button type="button" class="btn-ghost" data-action="close-card-modal" aria-label="Close">&#10005;</button>' +
+            '</div>' +
+            (posDesc ? '<div class="glass-silver" style="padding:9px 12px;font-size:12px;color:#f3dc8a;border-color:rgba(212,175,55,0.3);">' + escapeHtml(posDesc) + '</div>' : '') +
+            '<div style="display:flex;align-items:center;gap:14px;">' +
+              '<div style="width:76px;flex-shrink:0;" class="card-aspect">' + renderCardFaceHTML(card, isRev, true) + '</div>' +
+              '<div class="row-wrap">' + chips + '</div>' +
+            '</div>' +
+            '<div class="meta-grid">' +
+              '<div class="meta-box"><div class="meta-box-label">Element</div><div class="meta-box-val">' + escapeHtml(card.element) + '</div></div>' +
+              '<div class="meta-box"><div class="meta-box-label">Sign / Planet</div><div class="meta-box-val">' + escapeHtml(card.sign) + '</div></div>' +
+            '</div>' +
+            '<div class="glass-silver stack-sm" style="padding:11px 12px;font-size:12px;color:#cbd5e1;line-height:1.5;">' +
+              '<div><strong class="text-gold">Numerology:</strong> ' + escapeHtml(card.numerology) + '</div>' +
+              '<div><strong class="text-gold">Suit / Arcana:</strong> ' + escapeHtml(card.suitInfo) + '</div>' +
+            '</div>' +
+            '<div class="stack-sm">' +
+              '<div class="eyebrow">Upright Meaning</div>' +
+              '<p style="font-size:13px;color:#e8e9f3;line-height:1.58;">' + escapeHtml(card.upright) + '</p>' +
+            '</div>' +
+            '<div class="stack-sm">' +
+              '<div class="eyebrow" style="color:#fda4af;">Reversed Meaning</div>' +
+              '<p style="font-size:13px;color:#cbd5e1;line-height:1.58;">' + escapeHtml(card.reversed) + '</p>' +
+            '</div>' +
+            '<div style="border-top:1px solid rgba(148,163,184,0.18);padding-top:12px;">' +
+              '<label style="display:block;font-size:11px;color:var(--gold-300);font-weight:600;margin-bottom:6px;">Personal Notes (Auto-Saved)</label>' +
+              '<textarea id="modal-personal-note" rows="3" class="input-box" style="resize:none;font-size:12px;" data-card-id="' + escapeHtml(card.id) + '" placeholder="Add personal notes for ' + escapeHtml(card.name) + '...">' + escapeHtml(notes[card.id] || '') + '</textarea>' +
+              '<button type="button" class="btn-outline" style="width:100%;margin-top:8px;" data-action="save-card-note" data-card-id="' + escapeHtml(card.id) + '">Save Personal Note</button>' +
+            '</div>' +
+          '</div>';
+
+        var modal = document.getElementById('card-modal');
+        if (modal) modal.classList.add('open');
+      }
+
+      function closeModal(id) {
+        var modal = document.getElementById(id);
+        if (modal) modal.classList.remove('open');
+      }
+
+      /* ============================================================
+         9. HEADER, RENDER & STARFIELD
          ============================================================ */
       function updateHeaderAndNav() {
-        var btn = document.getElementById("global-reversal-btn");
-        var lbl = document.getElementById("reversal-label");
-        if (btn && lbl) {
-          btn.classList.toggle("off", !state.reversalsEnabled);
-          lbl.textContent = state.reversalsEnabled ? "Reversals On" : "Upright Only";
-        }
-
         var subtitles = {
-          daily: "Daily Guidance",
-          spreads: "Sacred Layouts",
-          library: "78-Card Encyclopedia",
-          journal: "Reading Log"
+          daily: 'Card of the Day',
+          spreads: '15 Cosmic Spreads',
+          library: '78-Card Encyclopedia',
+          journal: 'Reading Log'
         };
-        var sub = document.getElementById("header-subtitle");
+        var sub = document.getElementById('header-subtitle');
         if (sub) {
           sub.textContent = state.activeSpreadId && SPREADS[state.activeSpreadId]
             ? SPREADS[state.activeSpreadId].name
-            : (subtitles[state.activeTab] || "");
+            : (subtitles[state.activeTab] || '');
         }
-
-        var navBtns = document.querySelectorAll(".nav-btn");
+        var revBtn = document.getElementById('reversals-btn');
+        var revLbl = document.getElementById('reversals-label');
+        if (revBtn && revLbl) {
+          revBtn.classList.toggle('on', state.reversalsEnabled);
+          revBtn.setAttribute('aria-pressed', state.reversalsEnabled ? 'true' : 'false');
+          revLbl.textContent = state.reversalsEnabled ? 'Reversals On' : 'Reversals Off';
+        }
+        var navBtns = document.querySelectorAll('.nav-btn');
         for (var i = 0; i < navBtns.length; i++) {
-          var isAct = navBtns[i].getAttribute("data-tab") === state.activeTab;
-          navBtns[i].classList.toggle("active", isAct);
+          navBtns[i].classList.toggle('active', navBtns[i].getAttribute('data-tab') === state.activeTab);
         }
       }
 
       function renderApp() {
-        var container = document.getElementById("app-content");
+        var container = document.getElementById('main');
         if (!container) return;
         try {
           updateHeaderAndNav();
@@ -1780,351 +2153,249 @@
             container.innerHTML = renderDeckPickerView(SPREADS[state.activeSpreadId]);
             return;
           }
-          if (state.activeTab === "daily") container.innerHTML = renderDailyView();
-          else if (state.activeTab === "spreads") container.innerHTML = renderSpreadsView();
-          else if (state.activeTab === "library") container.innerHTML = renderLibraryView();
-          else if (state.activeTab === "journal") container.innerHTML = renderJournalView();
+          if (state.activeTab === 'daily') container.innerHTML = renderDailyView();
+          else if (state.activeTab === 'spreads') container.innerHTML = renderSpreadsView();
+          else if (state.activeTab === 'library') container.innerHTML = renderLibraryView();
+          else if (state.activeTab === 'journal') container.innerHTML = renderJournalView();
         } catch (err) {
           container.innerHTML = '<div class="error-box"><strong>Render Error:</strong> ' + escapeHtml(err && err.message ? err.message : String(err)) + '</div>';
         }
       }
 
-      /* ============================================================
-         7. MODALS
-         ============================================================ */
-      function renderCardModal() {
-        var body = document.getElementById("card-modal-body");
-        if (!body) return;
-        var card = getCardById(state.modalCard.cardId);
-        var notes = safeReadJSON(STORAGE_KEYS.notes, {});
-        var personalNote = notes[card.id] || "";
-        var chips = card.keywords.map(function (k) {
-          return '<span class="chip">' + escapeHtml(k) + '</span>';
-        }).join("");
-
-        body.innerHTML =
-          '<div class="stack-md">' +
-            '<div class="row-between" style="align-items:flex-start;">' +
-              '<div>' +
-                (state.modalCard.posName ? '<div class="eyebrow">' + escapeHtml(state.modalCard.posName) + '</div>' : '') +
-                '<h3 class="heading-xl" style="font-size:21px;">' + escapeHtml(card.name) + '</h3>' +
-                '<div class="text-muted" style="font-size:12px;">' + escapeHtml(card.arcana) + ' Arcana • ' + escapeHtml(card.suit === "Major" ? "Numeral " + card.numeral : card.suit) + ' • ' + escapeHtml(card.element) + '</div>' +
-              '</div>' +
-              '<button type="button" class="btn-ghost" data-action="close-card-modal" aria-label="Close">✕</button>' +
-            '</div>' +
-            (state.modalCard.posDesc ? '<div class="glass-silver" style="padding:10px 12px;font-size:12px;color:#f3dc8a;border-color:rgba(212,175,55,0.3);">' + escapeHtml(state.modalCard.posDesc) + '</div>' : '') +
-            '<div style="display:flex;align-items:center;gap:14px;">' +
-              '<div style="width:76px;flex-shrink:0;" class="card-aspect">' + renderCardFaceHTML(card, state.modalCard.reversed, true) + '</div>' +
-              '<div class="row-wrap">' + chips + '</div>' +
-            '</div>' +
-            '<div class="seg-control">' +
-              '<button type="button" class="seg-btn ' + (!state.modalCard.reversed ? "active-up" : "") + '" data-action="modal-orient" data-reversed="0">Upright</button>' +
-              '<button type="button" class="seg-btn ' + (state.modalCard.reversed ? "active-rev" : "") + '" data-action="modal-orient" data-reversed="1">Reversed</button>' +
-            '</div>' +
-            '<p style="color:#e2e8f0;font-size:13px;line-height:1.6;">' + escapeHtml(state.modalCard.reversed ? card.reversed : card.upright) + '</p>' +
-            '<div style="border-top:1px solid rgba(148,163,184,0.18);padding-top:12px;">' +
-              '<label style="display:block;font-size:11px;color:var(--gold-300);font-weight:600;margin-bottom:6px;">Your Personal Card Notes</label>' +
-              '<textarea id="modal-personal-note" rows="3" class="input-box" style="resize:none;font-size:12px;" placeholder="Add your own associations, symbols, or notes...">' + escapeHtml(personalNote) + '</textarea>' +
-              '<button type="button" class="btn-outline" style="width:100%;margin-top:8px;" data-action="save-card-note" data-card-id="' + card.id + '">Save Personal Note</button>' +
-            '</div>' +
-          '</div>';
-      }
-
-      function openCardModal(cardId, reversed, posName, posDesc) {
-        state.modalCard = {
-          cardId: Number(cardId),
-          reversed: !!reversed,
-          posName: posName || "",
-          posDesc: posDesc || ""
-        };
-        renderCardModal();
-        var modal = document.getElementById("card-modal");
-        if (modal) modal.classList.add("open");
-      }
-
-      function closeModal(id) {
-        var modal = document.getElementById(id);
-        if (modal) modal.classList.remove("open");
-      }
-
-      /* ============================================================
-         8. STARFIELD BACKGROUND (SAFE)
-         ============================================================ */
       function initStarfield() {
-        var canvas = document.getElementById("starfield");
+        var canvas = document.getElementById('starfield');
         if (!canvas || !canvas.getContext) return;
-        var ctx = canvas.getContext("2d");
+        var ctx = canvas.getContext('2d');
         if (!ctx) return;
         var stars = [];
-
         function resize() {
           canvas.width = window.innerWidth || 390;
           canvas.height = window.innerHeight || 844;
-          var count = Math.min(80, Math.max(30, Math.floor((canvas.width * canvas.height) / 14000)));
+          var count = Math.min(72, Math.max(28, Math.floor((canvas.width * canvas.height) / 15000)));
           stars = [];
           for (var i = 0; i < count; i++) {
             stars.push({
-              x: Math.random() * canvas.width,
-              y: Math.random() * canvas.height,
-              r: Math.random() * 1.2 + 0.3,
-              a: Math.random() * 0.6 + 0.15,
-              speed: Math.random() * 0.004 + 0.001,
-              phase: Math.random() * Math.PI * 2
+              x: Math.random() * canvas.width, y: Math.random() * canvas.height,
+              r: Math.random() * 1.2 + 0.3, a: Math.random() * 0.6 + 0.15,
+              speed: Math.random() * 0.004 + 0.001, phase: Math.random() * Math.PI * 2
             });
           }
         }
-
         function draw(t) {
           ctx.clearRect(0, 0, canvas.width, canvas.height);
           for (var i = 0; i < stars.length; i++) {
             var s = stars[i];
             var alpha = s.a + Math.sin(t * s.speed + s.phase) * 0.2;
-            ctx.fillStyle = "rgba(243, 220, 138, " + Math.max(0.05, alpha).toFixed(2) + ")";
-            ctx.beginPath();
-            ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
-            ctx.fill();
+            ctx.fillStyle = 'rgba(243, 220, 138, ' + Math.max(0.05, alpha).toFixed(2) + ')';
+            ctx.beginPath(); ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2); ctx.fill();
           }
-          if (window.requestAnimationFrame) {
-            window.requestAnimationFrame(draw);
-          }
+          if (window.requestAnimationFrame) window.requestAnimationFrame(draw);
         }
-
-        window.addEventListener("resize", resize);
-        resize();
-        draw(0);
+        window.addEventListener('resize', resize);
+        resize(); draw(0);
       }
 
       /* ============================================================
-         9. EVENT DELEGATION & SAFE INITIALIZATION
+         10. EVENT DELEGATION & STARTUP
          ============================================================ */
+      function saveDailyIfNeeded() {
+        if (state.activeSpreadId === 'daily' && state.pickedCards.length === 1) {
+          state.dailyReading = { date: getTodayKey(), card: state.pickedCards[0] };
+          safeWriteJSON(STORAGE_KEYS.daily, state.dailyReading);
+        }
+      }
+
+      function drawCardObject(cardId) {
+        return { id: cardId, reversed: state.reversalsEnabled ? Math.random() < 0.35 : false };
+      }
+
       function handleClick(e) {
-        var target = e.target.closest("[data-action]");
+        var target = e.target.closest('[data-action]');
         if (!target) return;
-        var action = target.getAttribute("data-action");
+        var action = target.getAttribute('data-action');
 
-        if (action === "close-modal-backdrop") {
-          if (e.target === target) {
-            closeModal(target.getAttribute("data-modal"));
-          }
+        if (action === 'close-modal-backdrop') {
+          if (e.target === target) closeModal(target.getAttribute('data-modal'));
           return;
         }
-
-        if (action === "nav") {
-          state.activeTab = target.getAttribute("data-tab") || "daily";
-          state.activeSpreadId = null;
-          renderApp();
-          window.scrollTo(0, 0);
-          return;
-        }
-
-        if (action === "toggle-reversals") {
+        if (action === 'toggle-reversals') {
           state.reversalsEnabled = !state.reversalsEnabled;
           safeWriteJSON(STORAGE_KEYS.reversals, state.reversalsEnabled);
           updateHeaderAndNav();
-          showToast(state.reversalsEnabled ? "Reversed cards enabled" : "Upright cards only");
+          showToast(state.reversalsEnabled ? 'Reversals enabled' : 'Upright only');
           return;
         }
-
-        if (action === "start-spread") {
-          var spId = target.getAttribute("data-spread-id");
+        if (action === 'nav') {
+          state.activeTab = target.getAttribute('data-tab') || 'daily';
+          state.activeSpreadId = null;
+          renderApp(); window.scrollTo(0, 0);
+          return;
+        }
+        if (action === 'start-spread') {
+          var spId = target.getAttribute('data-spread-id');
           if (!SPREADS[spId]) return;
           state.activeSpreadId = spId;
-          state.deckOrder = shuffleArray(TAROT_CARDS.map(function (c) { return c.id; }));
-          state.pickedSlots = [];
+          state.deckOrder = shuffleArray(CARDS.map(function (c) { return c.id; }));
+          state.pickedCards = [];
           state.pickedDeckIndices = {};
-          renderApp();
-          window.scrollTo(0, 0);
+          renderApp(); window.scrollTo(0, 0);
           return;
         }
-
-        if (action === "shuffle-deck") {
-          var grid = document.getElementById("deck-grid");
-          if (grid) {
-            grid.classList.remove("shuffling");
-            void grid.offsetWidth;
-            grid.classList.add("shuffling");
-          }
-          var remaining = [];
-          for (var i = 0; i < state.deckOrder.length; i++) {
-            if (!state.pickedDeckIndices[i]) remaining.push(state.deckOrder[i]);
-          }
-          remaining = shuffleArray(remaining);
+        if (action === 'shuffle-deck') {
+          var grid = document.getElementById('deck-grid');
+          if (grid) { grid.classList.remove('shuffling'); void grid.offsetWidth; grid.classList.add('shuffling'); }
+          var rem = [];
+          for (var i = 0; i < state.deckOrder.length; i++) if (!state.pickedDeckIndices[i]) rem.push(state.deckOrder[i]);
+          rem = shuffleArray(rem);
           var r = 0;
-          for (var j = 0; j < state.deckOrder.length; j++) {
-            if (!state.pickedDeckIndices[j]) state.deckOrder[j] = remaining[r++];
-          }
-          showToast("Deck shuffled");
+          for (var j = 0; j < state.deckOrder.length; j++) if (!state.pickedDeckIndices[j]) state.deckOrder[j] = rem[r++];
+          showToast('Deck shuffled');
           return;
         }
-
-        if (action === "pick-card") {
-          var deckIdx = Number(target.getAttribute("data-deck-idx"));
+        if (action === 'quick-draw') {
           var spread = SPREADS[state.activeSpreadId];
-          if (!spread || state.pickedDeckIndices[deckIdx]) return;
-          if (state.pickedSlots.length >= spread.positions.length) return;
-
-          var cardId = state.deckOrder[deckIdx];
-          var reversed = state.reversalsEnabled ? Math.random() < 0.35 : false;
-          state.pickedDeckIndices[deckIdx] = true;
-          state.pickedSlots.push({ cardId: cardId, reversed: reversed });
-
-          if (state.activeSpreadId === "daily" && state.pickedSlots.length === 1) {
-            state.dailyReading = {
-              date: getTodayKey(),
-              spreadId: "daily",
-              cards: state.pickedSlots.slice()
-            };
-            safeWriteJSON(STORAGE_KEYS.daily, state.dailyReading);
+          if (!spread) return;
+          var needed = spread.positions.length - state.pickedCards.length;
+          var avail = [];
+          for (var k = 0; k < state.deckOrder.length; k++) if (!state.pickedDeckIndices[k]) avail.push(k);
+          avail = shuffleArray(avail);
+          for (var m = 0; m < needed && m < avail.length; m++) {
+            var idx = avail[m];
+            state.pickedDeckIndices[idx] = true;
+            state.pickedCards.push(drawCardObject(state.deckOrder[idx]));
           }
-
-          renderApp();
+          saveDailyIfNeeded(); renderApp(); window.scrollTo(0, 0);
           return;
         }
-
-        if (action === "open-card") {
+        if (action === 'pick-card') {
+          var deckIdx = Number(target.getAttribute('data-deck-idx'));
+          var sp = SPREADS[state.activeSpreadId];
+          if (!sp || state.pickedDeckIndices[deckIdx] || state.pickedCards.length >= sp.positions.length) return;
+          state.pickedDeckIndices[deckIdx] = true;
+          state.pickedCards.push(drawCardObject(state.deckOrder[deckIdx]));
+          saveDailyIfNeeded(); renderApp();
+          return;
+        }
+        if (action === 'open-card') {
           openCardModal(
-            target.getAttribute("data-card-id"),
-            target.getAttribute("data-reversed") === "1",
-            target.getAttribute("data-pos-name") || "",
-            target.getAttribute("data-pos-desc") || ""
+            target.getAttribute('data-card-id'),
+            target.getAttribute('data-reversed') === '1',
+            target.getAttribute('data-pos-name') || '',
+            target.getAttribute('data-pos-desc') || ''
           );
           return;
         }
-
-        if (action === "close-card-modal") {
-          closeModal("card-modal");
-          return;
-        }
-
-        if (action === "modal-orient") {
-          state.modalCard.reversed = target.getAttribute("data-reversed") === "1";
-          renderCardModal();
-          return;
-        }
-
-        if (action === "save-card-note") {
-          var cid = target.getAttribute("data-card-id");
-          var input = document.getElementById("modal-personal-note");
+        if (action === 'close-card-modal') { closeModal('card-modal'); return; }
+        if (action === 'save-card-note') {
+          var cid = target.getAttribute('data-card-id');
+          var input = document.getElementById('modal-personal-note');
           var notes = safeReadJSON(STORAGE_KEYS.notes, {});
           if (input && input.value.trim()) notes[cid] = input.value.trim();
           else delete notes[cid];
           safeWriteJSON(STORAGE_KEYS.notes, notes);
-          showToast("Personal note saved");
-          if (state.activeTab === "library" && !state.activeSpreadId) renderApp();
+          showToast('Personal note saved');
           return;
         }
-
-        if (action === "open-save-modal") {
-          var sid = target.getAttribute("data-spread-id");
-          var cardsToSave = (sid === "daily" && state.activeSpreadId !== "daily" && state.dailyReading)
-            ? state.dailyReading.cards
-            : state.pickedSlots;
+        if (action === 'open-save-modal') {
+          var sid = target.getAttribute('data-spread-id');
+          var cardsToSave = (sid === 'daily' && state.activeSpreadId !== 'daily' && state.dailyReading)
+            ? [state.dailyReading.card]
+            : state.pickedCards;
           if (!cardsToSave || !cardsToSave.length) return;
           state.pendingSaveReading = { spreadId: sid, cards: cardsToSave.slice() };
-          var qEl = document.getElementById("save-question");
-          var nEl = document.getElementById("save-notes");
-          if (qEl) qEl.value = "";
-          if (nEl) nEl.value = "";
-          var sm = document.getElementById("save-modal");
-          if (sm) sm.classList.add("open");
+          var qEl = document.getElementById('save-question'); var nEl = document.getElementById('save-notes');
+          if (qEl) qEl.value = ''; if (nEl) nEl.value = '';
+          var sm = document.getElementById('save-modal'); if (sm) sm.classList.add('open');
           return;
         }
-
-        if (action === "close-save-modal") {
-          closeModal("save-modal");
-          return;
-        }
-
-        if (action === "confirm-save-reading") {
+        if (action === 'close-save-modal') { closeModal('save-modal'); return; }
+        if (action === 'confirm-save-reading') {
           if (!state.pendingSaveReading) return;
-          var qInput = document.getElementById("save-question");
-          var nInput = document.getElementById("save-notes");
-          var sp = SPREADS[state.pendingSaveReading.spreadId];
+          var qIn = document.getElementById('save-question'); var nIn = document.getElementById('save-notes');
+          var spObj = SPREADS[state.pendingSaveReading.spreadId];
           var entry = {
-            id: "r_" + Date.now(),
+            id: 't_' + Date.now(),
             spreadId: state.pendingSaveReading.spreadId,
-            dateStr: new Date().toLocaleDateString(undefined, { month: "short", day: "numeric", year: "numeric" }),
-            question: (qInput && qInput.value.trim()) ? qInput.value.trim() : (sp ? sp.name : "Reading"),
-            notes: nInput ? nInput.value.trim() : "",
+            dateStr: new Date().toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' }),
+            question: (qIn && qIn.value.trim()) ? qIn.value.trim() : (spObj ? spObj.name : 'Reading'),
+            notes: nIn ? nIn.value.trim() : '',
             cards: state.pendingSaveReading.cards
           };
           var entries = safeReadJSON(STORAGE_KEYS.journal, []);
           entries.unshift(entry);
           safeWriteJSON(STORAGE_KEYS.journal, entries);
-          closeModal("save-modal");
-          showToast("Saved to Journal");
+          closeModal('save-modal');
+          showToast('Saved to Journal');
           return;
         }
-
-        if (action === "set-filter") {
-          state.libraryFilter = target.getAttribute("data-filter") || "All";
+        if (action === 'set-filter') {
+          state.libraryFilter = target.getAttribute('data-filter') || 'All';
           renderApp();
           return;
         }
-
-        if (action === "toggle-journal") {
-          var eid = target.getAttribute("data-entry-id");
+        if (action === 'toggle-journal') {
+          var eid = target.getAttribute('data-entry-id');
           state.expandedJournalId = state.expandedJournalId === eid ? null : eid;
           renderApp();
           return;
         }
-
-        if (action === "update-journal-note") {
-          var uid = target.getAttribute("data-entry-id");
-          var ta = document.getElementById("journal-note-" + uid);
+        if (action === 'update-journal-note') {
+          var uid = target.getAttribute('data-entry-id');
+          var ta = document.getElementById('journal-note-' + uid);
           if (!ta) return;
-          var list = safeReadJSON(STORAGE_KEYS.journal, []).map(function (e) {
-            return e.id === uid ? Object.assign({}, e, { notes: ta.value.trim() }) : e;
+          var list = safeReadJSON(STORAGE_KEYS.journal, []).map(function (item) {
+            return item.id === uid ? Object.assign({}, item, { notes: ta.value.trim() }) : item;
           });
           safeWriteJSON(STORAGE_KEYS.journal, list);
-          showToast("Journal note updated");
+          showToast('Journal note updated');
           return;
         }
-
-        if (action === "delete-journal") {
-          var did = target.getAttribute("data-entry-id");
-          var filtered = safeReadJSON(STORAGE_KEYS.journal, []).filter(function (e) {
-            return e.id !== did;
-          });
-          safeWriteJSON(STORAGE_KEYS.journal, filtered);
+        if (action === 'delete-journal') {
+          var did = target.getAttribute('data-entry-id');
+          var filt = safeReadJSON(STORAGE_KEYS.journal, []).filter(function (item) { return item.id !== did; });
+          safeWriteJSON(STORAGE_KEYS.journal, filt);
           state.expandedJournalId = null;
           renderApp();
-          showToast("Entry deleted");
+          showToast('Entry deleted');
         }
       }
 
       function handleInput(e) {
-        if (e.target && e.target.id === "library-search") {
+        if (e.target && e.target.id === 'library-search') {
           state.libraryQuery = e.target.value;
           var pos = e.target.selectionStart || state.libraryQuery.length;
           renderApp();
-          var nextInput = document.getElementById("library-search");
-          if (nextInput) {
-            nextInput.focus();
-            try { nextInput.setSelectionRange(pos, pos); } catch (err) {}
+          var nextIn = document.getElementById('library-search');
+          if (nextIn) { nextIn.focus(); try { nextIn.setSelectionRange(pos, pos); } catch (err) {} }
+          return;
+        }
+        if (e.target && e.target.id === 'modal-personal-note') {
+          var cid = e.target.getAttribute('data-card-id');
+          if (cid) {
+            var notes = safeReadJSON(STORAGE_KEYS.notes, {});
+            if (e.target.value.trim()) notes[cid] = e.target.value.trim();
+            else delete notes[cid];
+            safeWriteJSON(STORAGE_KEYS.notes, notes);
           }
         }
       }
 
       function init() {
+        var container = document.getElementById('main');
         try {
-          document.addEventListener("click", handleClick);
-          document.addEventListener("input", handleInput);
+          document.addEventListener('click', handleClick);
+          document.addEventListener('input', handleInput);
           initStarfield();
           renderApp();
         } catch (err) {
-          var container = document.getElementById("app-content");
           if (container) {
             container.innerHTML = '<div class="error-box"><strong>Startup Error:</strong> ' + escapeHtml(err && err.message ? err.message : String(err)) + '</div>';
           }
         }
       }
 
-      if (document.readyState === "loading") {
-        document.addEventListener("DOMContentLoaded", init);
-      } else {
-        init();
-      }
+      if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+      else init();
     })();
   </script>
 </body>
